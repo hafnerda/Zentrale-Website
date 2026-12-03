@@ -1,14 +1,17 @@
 import type { GlobalConfig, TextFieldSingleValidation } from 'payload'
 
 const validateUrl: TextFieldSingleValidation = (value) =>
-  !value || /^https?:\/\/\S+$/.test(value) || 'Bitte die vollständige Adresse mit https:// eintragen.'
+  !value ||
+  /^https?:\/\/\S+$/.test(value) ||
+  'Bitte die vollständige Adresse mit https:// eintragen.'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Stammdaten',
   admin: {
-    group: 'Kneipe',
-    description: 'Name, Adresse und Kontakt – erscheint auf allen Seiten, im Footer und bei Google.',
+    group: 'Einstellungen',
+    description:
+      'Name, Adresse und Kontakt – erscheint auf allen Seiten, im Footer und bei Google.',
   },
   access: { read: () => true },
   fields: [

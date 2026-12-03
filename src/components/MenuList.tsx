@@ -15,7 +15,10 @@ export function MenuList({ items }: { items: MenuItem[] }) {
                 <span className="ml-2 text-sm font-medium text-gold">vegetarisch</span>
               )}
             </span>
-            <span aria-hidden="true" className="min-w-6 flex-1 border-b border-dotted border-kreide/50" />
+            <span
+              aria-hidden="true"
+              className="min-w-6 flex-1 border-b border-dotted border-kreide/50"
+            />
             <span className="text-right tabular-nums">
               {item.prices.map((price, index) => (
                 <span key={price.id ?? index} className="block whitespace-nowrap">

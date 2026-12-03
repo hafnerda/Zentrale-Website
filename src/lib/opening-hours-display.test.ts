@@ -194,7 +194,13 @@ describe('specialDayLabel', () => {
 
   it('Sondertag mit anderen Zeiten', () => {
     expect(
-      specialDayLabel({ date: '2026-12-05', type: 'custom', from: '13:00', to: '03:00', reason: 'Topspiel' }),
+      specialDayLabel({
+        date: '2026-12-05',
+        type: 'custom',
+        from: '13:00',
+        to: '03:00',
+        reason: 'Topspiel',
+      }),
     ).toBe('Sa, 05.12.2026 – 13:00–03:00 Uhr (Topspiel)')
   })
 

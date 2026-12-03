@@ -7,11 +7,16 @@ export const Users: CollectionConfig = {
     plural: 'Benutzer',
   },
   admin: {
-    group: 'System',
-    useAsTitle: 'email',
+    group: 'Einstellungen',
+    useAsTitle: 'username',
+    defaultColumns: ['username', 'updatedAt'],
+    description:
+      'Wer sich im Admin anmelden darf – mit Benutzername und Passwort, ohne E-Mail. Passwort vergessen? Ein anderer Benutzer öffnet den Eintrag und klickt „Passwort ändern“.',
   },
-  auth: true,
+  // Anmeldung mit Benutzername statt E-Mail; Payload blendet das E-Mail-Feld dann aus.
+  // Groß-/Kleinschreibung beim Benutzernamen ist egal.
+  auth: { loginWithUsername: true },
   fields: [
-    // E-Mail und Passwort legt Payload automatisch an
+    // Benutzername und Passwort legt Payload automatisch an
   ],
 }

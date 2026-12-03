@@ -12,6 +12,9 @@ import { fileURLToPath } from 'url'
 import { getPayload, type Payload } from 'payload'
 
 import config from '@payload-config'
+import { berlinDateTime } from '@/lib/games'
+import { addDays, toBerlinParts, weekdayOf, type WeekdayKey } from '@/lib/opening-hours'
+import { isUploadOf } from './files'
 import { heading, paragraph, richText } from './lexical'
 
 const ASSETS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../seed/assets')
@@ -20,12 +23,14 @@ const PLACEHOLDER = '[PLATZHALTER]'
 const log = (message: string) => console.log(`  ${message}`)
 
 async function ensureMedia(payload: Payload, filename: string, alt: string): Promise<number> {
-  const existing = await payload.find({
+  const base = filename.slice(0, filename.lastIndexOf('.'))
+  const candidates = await payload.find({
     collection: 'media',
-    where: { filename: { equals: filename } },
-    limit: 1,
+    where: { filename: { like: base } },
+    limit: 50,
   })
-  if (existing.docs[0]) return existing.docs[0].id
+  const existing = candidates.docs.find((doc) => doc.filename && isUploadOf(doc.filename, filename))
+  if (existing) return existing.id
 
   const created = await payload.create({
     collection: 'media',
@@ -89,6 +94,100 @@ async function ensurePage(
 
   await payload.create({ collection: 'pages', data: { ...data, showInFooter: true } })
   log(`Seite angelegt: /${data.slug}`)
+}
+
+/** Nächster Tag mit diesem Wochentag ab morgen (Berliner Kalender) */
+function nextWeekday(weekday: WeekdayKey): string {
+  let dateKey = addDays(toBerlinParts(new Date()).dateKey, 1)
+  while (weekdayOf(dateKey) !== weekday) dateKey = addDays(dateKey, 1)
+  return dateKey
+}
+
+async function ensureNews(
+  payload: Payload,
+  data: { title: string; slug: string; excerpt: string; image?: number },
+) {
+  const existing = await payload.find({
+    collection: 'news',
+    where: { slug: { equals: data.slug } },
+    draft: true,
+    limit: 1,
+  })
+  if (existing.docs[0]) return
+
+  await payload.create({
+    collection: 'news',
+    data: { ...data, publishedAt: new Date().toISOString(), _status: 'published' },
+  })
+  log(`News angelegt: ${data.title}`)
+}
+
+/** Beispielspiele nur, solange noch gar keine Spiele eingetragen sind */
+async function ensureSampleGames(payload: Payload) {
+  const { totalDocs } = await payload.count({ collection: 'games' })
+  if (totalDocs > 0) return
+
+  const saturday = nextWeekday('saturday')
+  const tuesday = nextWeekday('tuesday')
+  const note = `${PLACEHOLDER} Beispielspiel, bitte im Admin löschen`
+  const games = [
+    {
+      kickoff: berlinDateTime(saturday, '15:30'),
+      home: 'Bundesliga-Konferenz',
+      competition: 'Bundesliga',
+      channel: 'Sky',
+    },
+    {
+      kickoff: berlinDateTime(saturday, '18:30'),
+      home: 'VfB Stuttgart',
+      away: 'FC Bayern München',
+      competition: 'Bundesliga',
+      channel: 'Sky',
+      highlight: true,
+    },
+    {
+      kickoff: berlinDateTime(tuesday, '21:00'),
+      home: 'Borussia Dortmund',
+      away: 'Real Madrid',
+      competition: 'Champions League',
+      channel: 'Prime Video',
+    },
+  ]
+  for (const game of games) {
+    await payload.create({
+      collection: 'games',
+      data: { ...game, kickoff: game.kickoff.toISOString(), kickoff_tz: 'Europe/Berlin', note },
+    })
+  }
+  log(`${games.length} Beispielspiele angelegt`)
+}
+
+/** Galerie: das echte Foto von der alten Website plus Platzhalter – nur, solange sie leer ist */
+async function ensureGallery(payload: Payload) {
+  const { totalDocs } = await payload.count({ collection: 'gallery' })
+  if (totalDocs > 0) return
+
+  const items = [
+    {
+      file: 'Unbenannt.jpg',
+      alt: 'Schnitzel mit Bratkartoffeln und ein Schussenrieder Bier auf dem Holztisch der Zentrale',
+      caption: 'Schnitzel mit Bratkartoffeln',
+    },
+    ...[1, 2, 3, 4, 5].map((number) => ({
+      file: `galerie/platzhalter-${number}.jpg`,
+      alt: `${PLACEHOLDER} Platzhalterbild ${number}`,
+      caption:
+        number === 1 ? `${PLACEHOLDER} Hier steht die Bildunterschrift, z.B. „Derby-Abend“` : null,
+    })),
+  ]
+  for (const item of items) {
+    await payload.create({
+      collection: 'gallery',
+      data: { alt: item.alt, caption: item.caption },
+      filePath: path.join(ASSETS, item.file),
+    })
+  }
+  log(`Galerie: ${items.length} Bilder angelegt`)
 }
 
 async function seed() {
@@ -226,6 +325,20 @@ async function seed() {
     { name: 'Cola', description: PLACEHOLDER, prices: [{ size: '0,4 l', price: 3.8 }] },
     { name: 'Apfelschorle', description: PLACEHOLDER, prices: [{ size: '0,4 l', price: 3.8 }] },
   ])
+
+  // News (echt, von der alten Website)
+  await ensureNews(payload, {
+    title: 'Montags kocht Jens',
+    slug: 'montags-kocht-jens',
+    excerpt: 'Jeden Montag ab 18 Uhr gibt es in der Zentrale frisch gekochtes Essen von Jens.',
+    image: schnitzel,
+  })
+
+  // Spiele (Platzhalter – echte Spiele trägt die Zentrale selbst ein)
+  await ensureSampleGames(payload)
+
+  // Galerie (1 echtes Foto, Rest Platzhalter)
+  await ensureGallery(payload)
 
   // Rechtsseiten (Platzhalter – müssen vor dem Livegang ausgefüllt werden)
   await ensurePage(payload, {

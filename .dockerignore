@@ -1,0 +1,15 @@
+# Nicht ins Docker-Image: Geheimnisse, lokale Daten, Erzeugtes
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+media
+node_modules
+.next
+.git
+test-results
+playwright-report
+tests/test.db

@@ -16,13 +16,7 @@ export type SpecialDay = {
 }
 
 export type WeekdayKey =
-  | 'monday'
-  | 'tuesday'
-  | 'wednesday'
-  | 'thursday'
-  | 'friday'
-  | 'saturday'
-  | 'sunday'
+  'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday'
 
 export type OpeningHours = {
   weekly: Record<WeekdayKey, DayHours>

@@ -4,12 +4,14 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import type { Media, MenuCategory, MenuItem, OpeningHour } from '@/payload-types'
+import { earliestVisibleKickoff, upcomingGames } from './games'
+import { currentNews } from './news'
 import type { OpeningHours } from './opening-hours'
 
 export const getPayloadClient = cache(() => getPayload({ config }))
 
 /** Adresse der Website, z.B. für Teilen-Vorschau und Google-Daten */
-export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(
+export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100').replace(
   /\/$/,
   '',
 )
@@ -69,6 +71,57 @@ export const getMenu = cache(async () => {
     food: filled.filter((section) => section.category.area === 'food'),
     drinks: filled.filter((section) => section.category.area === 'drinks'),
   }
+})
+
+/**
+ * Kommende Spiele (und solche, die höchstens knapp 3 Stunden laufen).
+ * Die Datenbank filtert grob vor, die getestete Funktion entscheidet.
+ */
+export const getUpcomingGames = cache(async (now: Date, limit?: number) => {
+  await connection()
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'games',
+    where: { kickoff: { greater_than: earliestVisibleKickoff(now).toISOString() } },
+    sort: 'kickoff',
+    limit: 200,
+  })
+  return upcomingGames(docs, now, limit)
+})
+
+/** Veröffentlichte, nicht abgelaufene News, neueste zuerst */
+export const getCurrentNews = cache(async (now: Date, limit?: number) => {
+  await connection()
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'news',
+    where: { _status: { equals: 'published' } },
+    sort: '-publishedAt',
+    depth: 1,
+    limit: 100,
+  })
+  return currentNews(docs, now, limit)
+})
+
+/** Eine veröffentlichte News – auch abgelaufene, damit geteilte Links nicht ins Leere führen */
+export const getNewsBySlug = cache(async (slug: string) => {
+  await connection()
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'news',
+    where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
+    depth: 1,
+    limit: 1,
+  })
+  return docs[0] ?? null
+})
+
+/** Galeriebilder in der Reihenfolge aus dem Admin */
+export const getGallery = cache(async () => {
+  await connection()
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({ collection: 'gallery', sort: '_order', limit: 500 })
+  return docs
 })
 
 export function toOpeningHours(doc: OpeningHour): OpeningHours {

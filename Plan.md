@@ -1,6 +1,6 @@
 # Zentrale-Website: Neubau mit Payload CMS + Next.js (vorerst nur lokal)
 
-Stand: 03.12.2026 · Fassung 2 · **Etappe 0 und 1 erledigt** (03.12.2026)
+Stand: 03.12.2026 · Fassung 2 · **Etappe 0–3 erledigt** (03.12.2026), wartet auf deine Abnahme
 
 ## Neu gegenüber Fassung 1
 
@@ -90,7 +90,8 @@ keine Node-Anwendung betreiben, kann aber für Domain und E-Mail bleiben.
 
 ### Listen (Payload „Collections“)
 
-- **Benutzer:** Login fürs Admin (alle Benutzer volle Rechte; Rollen später möglich)
+- **Benutzer:** Login fürs Admin mit Benutzername und Passwort, ohne E-Mail (alle Benutzer volle Rechte;
+  Rollen später möglich)
 - **Medien:** Bilder mit Alt-Text, automatische Größen
 - **Kartenkategorien:** Name, Bereich (Speisen/Getränke), Reihenfolge
 - **Karte:** Name, Beschreibung, Kategorie, Preise je Größe (z.B. 0,3 l / 0,5 l), vegetarisch, sichtbar,
@@ -185,7 +186,7 @@ Nach jeder Etappe schauen wir gemeinsam drauf, bevor die nächste startet.
 3. `.gitignore`, `.env`, `.env.example`
 4. Admin-Oberfläche auf Deutsch, Tailwind einrichten, Vitest einrichten
 
-**Fertig, wenn:** `npm run dev` startet, http://localhost:3000/admin zeigt die deutsche Anmeldung, erster
+**Fertig, wenn:** `npm run dev` startet, http://localhost:3100/admin zeigt die deutsche Anmeldung, erster
 Benutzer lässt sich anlegen.
 
 ### Etappe 1 – Das Wichtigste: offen? essen? wo? ✅
@@ -218,7 +219,24 @@ Benutzer lässt sich anlegen.
 **Fertig, wenn:** Startseite zeigt den richtigen Öffnungsstatus, Karte und Kontakt kommen aus der Datenbank,
 Änderungen im Admin sind nach Neuladen sichtbar, Tests laufen grün.
 
-### Etappe 2 – Spiele und News
+### Etappe 2 – Spiele und News ✅
+
+> Erledigt am 03.12.2026. Admin-Listen „Spiele“ und „News“ (mit Entwurf/Veröffentlichen und „anzeigen
+> bis“), Seiten `/spiele` (nach Tagen, „Heute“/„Morgen“, Topspiel in Gold, „Läuft gerade“ in den ersten
+> 2 Stunden), `/news`, `/news/[slug]`; auf der Startseite „Nächste Spiele“ (3) und „Aktuelles“ (3),
+> beide verschwinden ohne Inhalt. Navigation: Spiele, Karte, News, Kontakt (am Handy eigene Zeile).
+> Ergänzungen: News haben einen Pflicht-„Kurztext“ (Übersicht, Startseite, Google) und optional „Mehr
+> Text“; „Gast“ ist optional für Events ohne Gegner (Formel 1, Darts); der Anstoß gilt immer in
+> deutscher Zeit, auch wenn der Admin aus einer anderen Zeitzone bedient wird; Admin-Gruppen neu:
+> Aktuelles (Spiele, News, Öffnungszeiten), Karte, Inhalte, Einstellungen (Benutzer, Stammdaten).
+> Seed: Bilder werden auch dann wiedererkannt, wenn Payload sie umbenannt hat (`Bild-1.jpg`).
+> Beispielspiele kommen nur, solange gar keine Spiele eingetragen sind.
+> Geprüft: 99 Tests grün, Lint ohne Fehler, TypeScript ohne Fehler, `npm run build` ok. Mit
+> Wegwerf-Datenbank: Entwurf unsichtbar (Website und öffentliche API), veröffentlicht sichtbar, „anzeigen
+> bis“ heute sichtbar, gestern weg (Detailseite mit „Diese Aktion ist vorbei“ und `noindex`); Spiel
+> gestern weg, vor 1 Std. „Läuft gerade“, vor 2:46 Std. noch da, vor 3:03 Std. weg, morgen da; alle
+> Spiele gelöscht → Ersatztext, Startseiten-Block weg; Spiel im Admin mit Browser auf New-York-Zeit
+> eingetragen → 18:30 deutscher Zeit gespeichert; leere Adresse wird aus dem Titel gebildet.
 
 1. Collections: Spiele, News (mit „anzeigen bis“)
 2. Helfer + Tests: kommende Spiele filtern, aktuelle News filtern
@@ -229,7 +247,49 @@ Benutzer lässt sich anlegen.
 **Fertig, wenn:** Spiele und News lassen sich im Admin anlegen und erscheinen bzw. verschwinden zur
 richtigen Zeit.
 
-### Etappe 3 – Galerie und Feinschliff
+### Zwischenschritt nach Etappe 2 – eigener Port und Docker ✅
+
+> Erledigt am 03.12.2026 auf Wunsch: Port 3000 und 3010 sind auf dem Rechner belegt → `npm run dev` und
+> `npm start` laufen auf **3100**. Docker (neu, ersetzt die entfernte MongoDB-Vorlage):
+> `docker compose up --build -d` startet die Seite im Live-Modus auf **3200** mit eigener Datenbank und
+> eigenen Bildern (Docker-Volumes); beim ersten Start legt eine Migration die Tabellen an und der Seed spielt die
+> Startdaten ein. Neue Regel: nach Feldänderungen `npm run migrate:create`. Geprüft: Bauen, erster Start,
+> Neustart ohne doppelte Startdaten, alle Seiten 200, Bilder, erster Benutzer und ein Spiel über den
+> Admin angelegt → erscheint auf /spiele mit richtiger Uhrzeit.
+> Damals offen, in Etappe 3 geklärt und behoben (siehe dort): Ein Testlauf ist zweimal einmalig
+> ausgefallen (API-Test aus der Vorlage), in ~15 Wiederholungen nicht nachstellbar. Die
+> Playwright-Tests der Vorlage prüften noch deren Startseite → in Etappe 3 ersetzt.
+
+### Etappe 3 – Galerie und Feinschliff ✅
+
+> Erledigt am 03.12.2026, Abnahme steht aus. Admin-Liste „Galerie“ (Inhalte): Fotos einzeln oder mit
+> „Mehrere Dateien hochladen“, Pflicht-Bildbeschreibung, optionale Bildunterschrift, Reihenfolge per
+> Ziehen (oder Tastatur); Fotos über 2400 px werden beim Hochladen verkleinert. `/galerie`: Raster, das
+> erste Bild groß; Großansicht mit Blättern (Pfeile, Pfeiltasten, Wischen am Handy), „Bild X von N“,
+> Schließen mit Esc; ohne JavaScript öffnet der Link das Bild direkt. Ohne Bilder: Ersatztext mit
+> Facebook-Link. Seed: das Schnitzel-Foto plus 5 selbst erzeugte Platzhalterbilder (Farbflächen mit
+> Stern, „[PLATZHALTER]“ in der Bildbeschreibung).
+> Feinschliff: Das Titelbild der Startseite wird jetzt angezeigt (war im Admin, fehlte auf der Seite);
+> `sitemap.xml` und `robots.txt` für Google (Admin und API ausgenommen); Navigation um „Galerie“
+> ergänzt und für 320 px schmale Handys enger gesetzt („Kontakt“ wurde abgeschnitten); helles Rot
+> `#ee6058` statt des alten Tons, damit roter Text auf dunklem Grund die Kontrastregel (WCAG AA)
+> erfüllt; der Bierdeckel ragte beim Landen kurz über den Rand und machte die Seite am Handy kurz
+> seitlich verschiebbar → abgeschnitten.
+> Browser-Tests: Die Playwright-Tests der Vorlage (legten einen Testbenutzer in der echten Datenbank an
+> und prüften die Vorlagen-Startseite) sind ersetzt durch 7 eigene, die nur lesen, je als Computer und
+> als Handy: Navigation, alle Seiten, 320 px ohne seitliches Scrollen, Großansicht, 404-Seite, Admin
+> auf Deutsch, Sitemap/robots/strukturierte Daten. Dafür musste der Testbrowser (Chromium) einmal
+> heruntergeladen werden: ca. 550 MB statt der angekündigten ~300 MB, laufende Kosten keine.
+> Geprüft: 105 Tests grün, 14 Browser-Tests grün gegen `npm run dev` und gegen Docker, Lint und
+> TypeScript ohne Fehler, `npm run build` ok; Docker-Update einer bestehenden Datenbank um die Galerie
+> per Migration ok; Reihenfolge im Admin geändert → Website folgt.
+> Gefunden und eingegrenzt: Im Entwicklungsmodus (`npm run dev`) scheitert nach einer neuen Liste der
+> zweite Start einmal mit „index … already exists“ (Fehler in drizzle-kit 0.31.7, auf Kopie
+> nachgestellt: Start 1 ok, Start 2 einmal Fehler 500, danach ok). Steht in der README unter „Wenn
+> etwas hakt“; Docker/Hosting nutzen Migrationen und sind nicht betroffen.
+> Damit ist auch der einmalige Testausfall (siehe Zwischenschritt) erklärt: Die Testdatenbank blieb
+> zwischen den Läufen liegen. Nachgestellt (Lauf 1 grün, Lauf 2 ein Fehler, Lauf 3 grün) und behoben:
+> Jeder Testlauf beginnt jetzt mit leerer Testdatenbank; dieselbe Folge danach 3× grün.
 
 1. Collection Galerie, `/galerie` mit Großansicht
 2. Seed: Platzhalter-Galeriebilder
@@ -237,13 +297,33 @@ richtigen Zeit.
 4. `npm run build` ohne Fehler
 5. Abnahme mit dir
 
+### Änderung bei der Abnahme – Anmeldung mit Benutzername ✅
+
+> 03.12.2026 auf deinen Wunsch: Im Admin meldet man sich mit Benutzername und Passwort an, eine
+> E-Mail braucht es nicht mehr (Payload-Standard war E-Mail – von der Vorlage übernommen, nie
+> gefragt). Groß-/Kleinschreibung beim Benutzernamen ist egal. Passwort vergessen: Ein anderer
+> Benutzer setzt es unter Einstellungen → Benutzer → „Passwort ändern“ neu (E-Mail-Versand gibt es
+> ohnehin nicht).
+> Dabei gefunden: Payload/drizzle-kit erzeugt für diese Änderung fehlerhaftes SQL (kopiert eine
+> Spalte „username“, die es noch nicht gibt). In der Migration für Docker/Hosting von Hand behoben:
+> Bestehende Benutzer bekommen ihre bisherige E-Mail als Benutzernamen. Auf einer Kopie mit zwei
+> Benutzern geprüft (Anmelden ok, falsches Passwort abgelehnt). Im Entwicklungsmodus scheiterte der
+> automatische Abgleich bei jedem Start; deine lokale Datenbank habe ich (nach Sicherung) mit
+> denselben Schritten wie die Migration umgestellt, danach 3 Starts ohne Fehler.
+> Geprüft: 107 Tests (neu: Anlegen ohne E-Mail, Anmelden mit Benutzername), 14 Browser-Tests gegen
+> `npm run dev` und Docker (neu: Admin zeigt Benutzername, kein E-Mail-Feld), im Browser erster
+> Benutzer angelegt, ab- und mit „JENS“ wieder angemeldet, „Passwort ändern“ bei anderem Benutzer
+> sichtbar; Lint, TypeScript, `npm run build` ok.
+
 ---
 
 ## Überprüfung
 
-- `npm run dev` → http://localhost:3000 (Website) und http://localhost:3000/admin
+- `npm run dev` → http://localhost:3100 (Website) und http://localhost:3100/admin
+- `docker compose up --build -d` → http://localhost:3200 (Live-Modus mit eigener Datenbank)
 - `npm run seed` → Snacks, Öffnungszeiten, Montagsessen-News sichtbar
 - `npm test` → alle Logik-Tests grün
+- `npm run test:e2e` → Browser-Tests als Computer und Handy grün (gegen Docker: `E2E_BASE_URL=http://localhost:3200`)
 - Im Admin Öffnungszeit ändern → Website zeigt nach Neuladen die neue Zeit
 - Ungültige Zeit wie `25:99` eintippen → Admin lehnt ab
 - Im Admin Sondertag „morgen geschlossen“ anlegen → erscheint auf Start, Kontakt und im Footer
@@ -272,6 +352,7 @@ Testfälle Öffnungsstatus:
 - Admin-Panel, in dem fast alles änderbar ist
 - Sondertage als eigene Einträge
 - Facebook-Material vorerst als Platzhalter
+- Anmeldung im Admin mit Benutzername und Passwort, keine E-Mail
 - Bauweise Payload CMS + Next.js
 
 ## Meine Entscheidungen (zum Gegenlesen)
@@ -279,7 +360,10 @@ Testfälle Öffnungsstatus:
 - Zeitzone überall Europe/Berlin
 - News-Slugs werden automatisch aus dem Titel erzeugt
 - Kartenkategorien sind im Admin änderbar
-- Spiele verschwinden erst 3 Stunden nach Anstoß (laufendes Spiel bleibt sichtbar)
+- Spiele verschwinden erst 3 Stunden nach Anstoß (laufendes Spiel bleibt sichtbar); „Läuft gerade“ steht
+  in den ersten 2 Stunden dran
+- Anstoßzeiten gelten immer in deutscher Zeit (Europe/Berlin), egal wo der Admin bedient wird
+- News bekommen einen kurzen Pflichttext; längerer Text ist optional
 - Abgelaufene News verschwinden aus allen Listen; ihre Detailseite bleibt mit dem Hinweis „Diese Aktion ist
   vorbei“ erreichbar, damit geteilte Links nicht ins Leere führen
 - Seed zweimal ausführen löscht nichts (vorhandene Einträge bleiben)

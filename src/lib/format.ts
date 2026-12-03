@@ -1,3 +1,5 @@
+import { toDateKey } from './opening-hours'
+
 const priceFormatter = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' })
 
 /** 5.5 → „5,50 €“ */
@@ -20,4 +22,10 @@ export function telHref(phone: string): string {
 export function routeUrl(address: { street: string; postalCode: string; city: string }): string {
   const destination = `${address.street}, ${address.postalCode} ${address.city}`
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
+}
+
+/** Gespeichertes Datum → „03.12.2026“ (Berliner Kalendertag) */
+export function formatDate(value: string): string {
+  const [year, month, day] = toDateKey(value).split('-')
+  return `${day}.${month}.${year}`
 }

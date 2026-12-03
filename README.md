@@ -15,26 +15,69 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 
 | Befehl | Was passiert |
 | --- | --- |
-| `npm run dev` | Startet die Seite lokal: Website auf http://localhost:3000, Admin auf http://localhost:3000/admin |
+| `npm run dev` | Startet die Seite lokal: Website auf http://localhost:3100, Admin auf http://localhost:3100/admin |
 | `npm test` | Führt die Tests aus (eigene Testdatenbank, die echten Daten bleiben unberührt) |
+| `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
 | `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Snackkarte, Logos …). Füllt nur, was leer ist – überschreibt nichts |
 | `npm run generate:types` | Erzeugt die TypeScript-Typen neu, nachdem sich Felder im Admin geändert haben |
 | `npm run generate:importmap` | Nötig, nachdem eigene Admin-Bausteine (z.B. unter `src/components/admin/`) dazukommen |
+| `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |
 
-Beim ersten Aufruf von http://localhost:3000/admin legst du den ersten Benutzer an.
+Beim ersten Aufruf von http://localhost:3100/admin legst du den ersten Benutzer an – nur Benutzername
+und Passwort, keine E-Mail. Passwort vergessen? Ein anderer Benutzer setzt es im Admin unter
+Einstellungen → Benutzer → „Passwort ändern“ neu.
+
+Port 3100, weil 3000 und 3010 auf diesem Rechner schon belegt sind.
 
 Inhalte mit „[PLATZHALTER]“ sind erfunden und müssen vor dem Livegang ersetzt werden.
+
+## Fotos in die Galerie
+
+Admin → Inhalte → Galerie → „Mehrere Dateien hochladen“: Fotos auswählen, je Foto kurz beschreiben,
+was zu sehen ist, speichern. Große Handyfotos werden beim Hochladen automatisch verkleinert.
+Die Reihenfolge änderst du in der Liste am Griff links (ziehen, oder per Tastatur: Leertaste,
+Pfeiltaste, Leertaste). Das erste Bild erscheint auf /galerie groß.
+
+Für Google gibt es automatisch `/sitemap.xml` und `/robots.txt`; der Admin-Bereich ist dort ausgenommen.
+
+## Testen im Live-Modus mit Docker
+
+So läuft die Seite wie später beim Hosting – mit eigener Datenbank, unabhängig von `npm run dev`.
+Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da.
+
+| Befehl | Was passiert |
+| --- | --- |
+| `docker compose up --build -d` | Baut und startet die Seite auf http://localhost:3200 (Admin: /admin). Beim allerersten Start werden die Startdaten eingespielt |
+| `docker compose logs -f` | Zeigt, was im Container passiert (beenden mit Strg+C) |
+| `docker compose down` | Stoppt die Seite, Daten und Bilder bleiben |
+| `docker compose down -v` | Stoppt und löscht Daten und Bilder – nächster Start ist wie neu |
+
+Nach Code-Änderungen wieder `docker compose up --build -d`. Haben sich Felder geändert, vorher
+`npm run migrate:create` ausführen – sonst fehlen in der Docker-Datenbank die neuen Spalten.
+Im Log steht „Local: http://localhost:3000“ – das ist der Port *im* Container, von außen gilt 3200.
 
 ## Wo was liegt
 
 | Ordner | Inhalt |
 | --- | --- |
-| `src/app/(frontend)/` | Die Seiten der Website (Start, Karte, Kontakt, Textseiten) |
+| `src/app/(frontend)/` | Die Seiten der Website (Start, Spiele, Karte, News, Galerie, Kontakt, Textseiten) |
 | `src/collections/`, `src/globals/` | Was im Admin-Panel bearbeitet werden kann |
 | `src/lib/` | Logik mit Tests, z.B. Öffnungsstatus über Mitternacht und Sondertage |
 | `src/components/` | Bausteine der Website, z.B. der Bierdeckel mit dem Öffnungsstatus |
 | `src/seed/`, `seed/assets/` | Startdaten und Bilder dafür |
+| `tests/e2e/` | Browser-Tests (`npm run test:e2e`) |
+| `src/migrations/` | Bauanleitungen für die Datenbank im Live-Modus (werden erzeugt; nach dem Erzeugen kurz prüfen, `…_benutzername.ts` musste von Hand korrigiert werden) |
+| `Dockerfile`, `docker-compose.yml`, `docker/` | Docker-Einrichtung |
+
+## Wenn etwas hakt
+
+- **Fehlerseite mit „index … already exists“ direkt nach einem Update** (nur bei `npm run dev`):
+  Seite neu laden. Nach einer neuen Liste im Admin gleicht der Entwicklungsmodus die Datenbank
+  beim zweiten Start einmal nach und stolpert dabei – ein Fehler im Werkzeug dahinter
+  (drizzle-kit 0.31.7), nicht in diesem Projekt. Ab dem nächsten Aufruf läuft es. Umgebaut wird
+  nur eine interne Tabelle (wer gerade was bearbeitet), Inhalte bleiben. Docker und später das
+  Hosting nutzen Migrationen und sind nicht betroffen.
 
 ## Was nicht in Git landet
 

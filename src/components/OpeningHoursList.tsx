@@ -11,7 +11,9 @@ export function WeeklyHours({ rows, today }: { rows: WeeklyRow[]; today: Weekday
           <div
             key={row.days}
             className={`flex items-baseline justify-between gap-6 py-2.5 ${
-              isToday ? 'border-l-4 border-l-gold pl-3 font-semibold text-schaum' : 'pl-4 text-kreide'
+              isToday
+                ? 'border-l-4 border-l-gold pl-3 font-semibold text-schaum'
+                : 'pl-4 text-kreide'
             }`}
           >
             <dt>

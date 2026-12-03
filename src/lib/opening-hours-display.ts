@@ -13,7 +13,12 @@ import {
 
 export type StatusText = { label: string; detail: string | null; reason: string | null }
 export type WeeklyRow = { days: string; hours: string; dayKeys: WeekdayKey[] }
-export type UpcomingSpecialDay = { dateKey: string; date: string; hours: string; reason: string | null }
+export type UpcomingSpecialDay = {
+  dateKey: string
+  date: string
+  hours: string
+  reason: string | null
+}
 
 export const WEEKDAY_ORDER: WeekdayKey[] = [
   'monday',
@@ -35,7 +40,7 @@ export const WEEKDAY_NAMES: Record<WeekdayKey, string> = {
   sunday: 'Sonntag',
 }
 
-const WEEKDAY_SHORT: Record<WeekdayKey, string> = {
+export const WEEKDAY_SHORT: Record<WeekdayKey, string> = {
   monday: 'Mo',
   tuesday: 'Di',
   wednesday: 'Mi',
@@ -160,7 +165,9 @@ export function specialDayLabel(special: Partial<SpecialDay>): string {
   const dateKey = toDateKey(special.date)
   const [year] = dateKey.split('-')
   const hours =
-    special.type === 'custom' ? (timeRange(special.from, special.to) ?? 'Zeiten fehlen') : 'geschlossen'
+    special.type === 'custom'
+      ? (timeRange(special.from, special.to) ?? 'Zeiten fehlen')
+      : 'geschlossen'
   const reason = special.reason ? ` (${special.reason})` : ''
 
   return `${WEEKDAY_SHORT[weekdayOf(dateKey)]}, ${dayMonth(dateKey)}${year} – ${hours}${reason}`

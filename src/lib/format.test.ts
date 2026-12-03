@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatPrice, routeUrl, telHref } from './format'
+import { formatDate, formatPrice, routeUrl, telHref } from './format'
 
 describe('formatPrice', () => {
   // Intl setzt zwischen Betrag und € ein geschütztes Leerzeichen (U+00A0)
@@ -30,5 +30,16 @@ describe('routeUrl', () => {
     expect(routeUrl({ street: 'Burgplatz 1', postalCode: '72764', city: 'Reutlingen' })).toBe(
       'https://www.google.com/maps/dir/?api=1&destination=Burgplatz%201%2C%2072764%20Reutlingen',
     )
+  })
+})
+
+describe('formatDate', () => {
+  it('zeigt den Berliner Kalendertag eines gespeicherten Datums', () => {
+    // Payload speichert den 03.12.2026 als Berliner Mitternacht in UTC
+    expect(formatDate('2026-12-02T23:00:00.000Z')).toBe('03.12.2026')
+  })
+
+  it('versteht auch ein reines Datum', () => {
+    expect(formatDate('2027-06-01')).toBe('01.06.2027')
   })
 })

@@ -23,12 +23,17 @@ export const Pages: CollectionConfig = {
       index: true,
       admin: {
         position: 'sidebar',
-        description: 'Teil der Web-Adresse, z.B. „impressum“ → /impressum. Leer lassen = aus dem Titel.',
+        description:
+          'Teil der Web-Adresse, z.B. „impressum“ → /impressum. Leer lassen = aus dem Titel.',
       },
       hooks: {
         beforeValidate: [
           ({ value, siblingData }) =>
-            value ? value : typeof siblingData?.title === 'string' ? slugify(siblingData.title) : value,
+            value
+              ? value
+              : typeof siblingData?.title === 'string'
+                ? slugify(siblingData.title)
+                : value,
         ],
       },
       validate: (value: string | null | undefined) => validatePageSlug(value),

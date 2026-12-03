@@ -2,7 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ContactActions } from '@/components/ContactActions'
+import { NextGames } from '@/components/GameList'
 import { MenuList } from '@/components/MenuList'
+import { NewsList } from '@/components/NewsList'
 import { SpecialDays, WeeklyHours } from '@/components/OpeningHoursList'
 import { StatusCoaster } from '@/components/StatusCoaster'
 import { routeUrl } from '@/lib/format'
@@ -12,21 +14,27 @@ import {
   formatWeeklyHours,
   getUpcomingSpecialDays,
 } from '@/lib/opening-hours-display'
-import { asMedia, getMenu, getSiteData } from '@/lib/site-data'
+import { asMedia, getCurrentNews, getMenu, getSiteData, getUpcomingGames } from '@/lib/site-data'
 
 export default async function HomePage() {
-  const [{ settings, hours, homepage }, menu] = await Promise.all([getSiteData(), getMenu()])
   const now = new Date()
+  const [{ settings, hours, homepage }, menu, games, news] = await Promise.all([
+    getSiteData(),
+    getMenu(),
+    getUpcomingGames(now, 3),
+    getCurrentNews(now, 3),
+  ])
   const status = getOpeningStatus(now, hours)
   const today = weekdayOf(toBerlinParts(now).dateKey)
   const specialDays = getUpcomingSpecialDays(now, hours.specialDays, 14)
   const menuImage = asMedia(homepage.menuImage)
+  const heroImage = asMedia(homepage.heroImage)
   const snacks = menu.food[0]?.items.slice(0, 4) ?? []
   const { address } = settings
 
   return (
     <>
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-16">
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-12 overflow-x-clip px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-16">
         <div>
           <h1 className="font-display text-[3.4rem] leading-[0.92] font-black text-balance sm:text-7xl lg:text-8xl">
             {homepage.welcomeTitle || settings.name}
@@ -42,6 +50,45 @@ export default async function HomePage() {
           <StatusCoaster status={describeStatus(status)} isOpen={status.isOpen} />
         </div>
       </section>
+
+      {heroImage?.url && (
+        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <Image
+            src={heroImage.url}
+            alt={heroImage.alt}
+            width={heroImage.width ?? 1600}
+            height={heroImage.height ?? 900}
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="aspect-[4/3] w-full rounded-md object-cover sm:aspect-[21/9]"
+          />
+        </div>
+      )}
+
+      {(games.length > 0 || news.length > 0) && (
+        <div
+          className={`mx-auto grid w-full max-w-6xl gap-12 px-5 py-12 sm:px-8 ${
+            games.length > 0 && news.length > 0 ? 'lg:grid-cols-2' : ''
+          }`}
+        >
+          {games.length > 0 && (
+            <section aria-labelledby="spiele" className="max-w-3xl">
+              <SectionHeading
+                id="spiele"
+                title="Nächste Spiele"
+                href="/spiele"
+                linkText="Alle Spiele"
+              />
+              <NextGames games={games} now={now} />
+            </section>
+          )}
+          {news.length > 0 && (
+            <section aria-labelledby="aktuelles" className="max-w-3xl">
+              <SectionHeading id="aktuelles" title="Aktuelles" href="/news" linkText="Alle News" />
+              <NewsList news={news} headingLevel="h3" />
+            </section>
+          )}
+        </div>
+      )}
 
       <section
         aria-labelledby="oeffnungszeiten"
@@ -121,5 +168,31 @@ export default async function HomePage() {
         </section>
       )}
     </>
+  )
+}
+
+function SectionHeading({
+  id,
+  title,
+  href,
+  linkText,
+}: {
+  id: string
+  title: string
+  href: string
+  linkText: string
+}) {
+  return (
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h2 id={id} className="font-display text-4xl font-extrabold">
+        {title}
+      </h2>
+      <Link
+        href={href}
+        className="inline-flex min-h-11 items-center font-semibold underline decoration-rot decoration-2 underline-offset-4"
+      >
+        {linkText}
+      </Link>
+    </div>
   )
 }

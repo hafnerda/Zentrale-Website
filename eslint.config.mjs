@@ -30,6 +30,8 @@ const eslintConfig = [
       'src/payload-types.ts',
       'src/payload-generated-schema.ts',
       'src/app/(payload)/admin/importMap.js',
+      // von `npm run migrate:create` erzeugt
+      'src/migrations/',
     ],
   },
 ]

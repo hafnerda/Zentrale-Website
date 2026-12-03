@@ -6,9 +6,12 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
+import { Gallery } from './collections/Gallery'
+import { Games } from './collections/Games'
 import { Media } from './collections/Media'
 import { MenuCategories } from './collections/MenuCategories'
 import { MenuItems } from './collections/MenuItems'
+import { News } from './collections/News'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
 import { Homepage } from './globals/Homepage'
@@ -32,7 +35,8 @@ export default buildConfig({
     supportedLanguages: { de },
     fallbackLanguage: 'de',
   },
-  collections: [MenuItems, MenuCategories, Pages, Media, Users],
+  // Reihenfolge = Reihenfolge der Gruppen im Admin: Häufig Gepflegtes zuerst
+  collections: [Games, News, MenuItems, MenuCategories, Pages, Gallery, Media, Users],
   globals: [SiteSettings, OpeningHours, Homepage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

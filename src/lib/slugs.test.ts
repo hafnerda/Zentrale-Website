@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { slugify, validatePageSlug } from './slugs'
+import { slugify, validatePageSlug, validateSlug } from './slugs'
 
 describe('slugify', () => {
   it.each([
@@ -38,5 +38,21 @@ describe('validatePageSlug', () => {
   it('verlangt eine Adresse', () => {
     expect(validatePageSlug('')).toBe('Bitte eine Adresse eintragen.')
     expect(validatePageSlug(null)).toBe('Bitte eine Adresse eintragen.')
+  })
+})
+
+describe('validateSlug (News)', () => {
+  it('akzeptiert Adressen, die bei Seiten gesperrt sind – News liegen unter /news/', () => {
+    expect(validateSlug('karte')).toBe(true)
+  })
+
+  it('verlangt eine Adresse', () => {
+    expect(validateSlug('')).toBe('Bitte eine Adresse eintragen.')
+  })
+
+  it('lehnt Leerzeichen und Großbuchstaben ab', () => {
+    expect(validateSlug('Montag Essen')).toBe(
+      'Nur Kleinbuchstaben, Zahlen und Bindestriche verwenden, z.B. ueber-uns.',
+    )
   })
 })

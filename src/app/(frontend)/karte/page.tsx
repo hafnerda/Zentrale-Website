@@ -42,14 +42,19 @@ export default async function MenuPage() {
           <a href="#speisen" className="font-semibold underline decoration-rot underline-offset-4">
             Speisen
           </a>
-          <a href="#getraenke" className="font-semibold underline decoration-rot underline-offset-4">
+          <a
+            href="#getraenke"
+            className="font-semibold underline decoration-rot underline-offset-4"
+          >
             Getränke
           </a>
         </nav>
       )}
 
       {isEmpty ? (
-        <p className="mt-8 text-lg text-kreide">Die Karte wird gerade überarbeitet. Frag einfach am Tresen.</p>
+        <p className="mt-8 text-lg text-kreide">
+          Die Karte wird gerade überarbeitet. Frag einfach am Tresen.
+        </p>
       ) : (
         <div className="mt-12 space-y-16">
           <Area id="speisen" title="Speisen" sections={food} />

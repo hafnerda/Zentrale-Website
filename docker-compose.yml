@@ -1,0 +1,30 @@
+# Zentrale-Website zum Testen im Live-Modus, unabhängig von `npm run dev`
+#
+#   docker compose up --build      bauen und starten → http://localhost:3200
+#   docker compose down            stoppen (Daten bleiben)
+#   docker compose down -v         stoppen und Daten + Bilder löschen (frischer Start)
+#
+# Eigene Datenbank und eigene Bilder in Docker-Volumes – die Daten von `npm run dev` bleiben unberührt.
+# PAYLOAD_SECRET kommt aus der Datei .env.
+
+name: zentrale
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: http://localhost:3200
+    ports:
+      - '3200:3000'
+    environment:
+      DATABASE_URL: file:/data/zentrale.db
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3200
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?PAYLOAD_SECRET fehlt – bitte in .env eintragen}
+    volumes:
+      - daten:/data
+      - bilder:/app/media
+
+volumes:
+  daten:
+  bilder:

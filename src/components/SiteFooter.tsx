@@ -28,14 +28,20 @@ export function SiteFooter({ settings, weekly, specialDays, pages }: Props) {
           </address>
           {contact?.phone && (
             <p className="mt-3">
-              <a href={telHref(contact.phone)} className="underline decoration-rot underline-offset-4">
+              <a
+                href={telHref(contact.phone)}
+                className="underline decoration-rot underline-offset-4"
+              >
                 {contact.phone}
               </a>
             </p>
           )}
           {contact?.email && (
             <p className="mt-1">
-              <a href={`mailto:${contact.email}`} className="underline decoration-rot underline-offset-4">
+              <a
+                href={`mailto:${contact.email}`}
+                className="underline decoration-rot underline-offset-4"
+              >
                 {contact.email}
               </a>
             </p>

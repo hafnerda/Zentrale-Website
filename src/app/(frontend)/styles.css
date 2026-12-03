@@ -11,7 +11,7 @@
   --color-schaum: #f5ede0;
   --color-kreide: #c9b9a5;
   --color-rot: #b30f0b;
-  --color-rot-hell: #e2483f;
+  --color-rot-hell: #ee6058; /* hell genug für Text auf Eiche und Tresen (WCAG AA) */
   --color-gold: #e8ae45;
   --color-deckel: #efe3cc;
   --color-tinte: #2a1a12;
@@ -68,4 +68,9 @@
   .deckel {
     animation: none;
   }
+}
+
+/* Hinter der Großansicht der Galerie scrollt die Seite nicht mit */
+html:has(dialog[open]) {
+  overflow: hidden;
 }

@@ -33,7 +33,7 @@ export const OpeningHours: GlobalConfig = {
   slug: 'opening-hours',
   label: 'Öffnungszeiten',
   admin: {
-    group: 'Kneipe',
+    group: 'Aktuelles',
     description:
       'Liegt „bis“ vor „von“ (z.B. 16:00 bis 01:00), gilt die Zeit bis in die Nacht hinein. Sondertage gehen immer vor dem Wochenplan.',
   },

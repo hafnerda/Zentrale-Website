@@ -14,7 +14,10 @@ export const Homepage: GlobalConfig = {
       label: 'Titelbild',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Großes Bild oben auf der Startseite. Querformat wirkt am besten.' },
+      admin: {
+        description:
+          'Breites Foto unter der Begrüßung, z.B. ein Blick in die Kneipe. Querformat wirkt am besten. Ohne Bild bleibt die Stelle leer.',
+      },
     },
     {
       name: 'welcomeTitle',

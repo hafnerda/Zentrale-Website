@@ -67,9 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    games: Game;
+    news: News;
     'menu-items': MenuItem;
     'menu-categories': MenuCategory;
     pages: Page;
+    gallery: Gallery;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -79,9 +82,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    games: GamesSelect<false> | GamesSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
     'menu-items': MenuItemsSelect<false> | MenuItemsSelect<true>;
     'menu-categories': MenuCategoriesSelect<false> | MenuCategoriesSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    gallery: GallerySelect<false> | GallerySelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -115,21 +121,118 @@ export interface Config {
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string;
-    password: string;
+    username: string;
   };
   login: {
-    email: string;
     password: string;
+    username: string;
   };
   registerFirstUser: {
-    email: string;
     password: string;
+    username: string;
   };
   unlock: {
-    email: string;
-    password: string;
+    username: string;
   };
+}
+/**
+ * Spiele, die ihr zeigt. Sie stehen auf der Website bis 3 Stunden nach Anstoß und verschwinden dann von selbst.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "games".
+ */
+export interface Game {
+  id: number;
+  /**
+   * Liegt der Anstoß außerhalb der Öffnungszeiten, bitte unter „Öffnungszeiten“ einen Sondertag eintragen.
+   */
+  kickoff: string;
+  kickoff_tz: 'Europe/Berlin';
+  /**
+   * Ohne Gegner (Formel 1, Darts …) hier einfach den Namen eintragen.
+   */
+  home: string;
+  away?: string | null;
+  competition?: string | null;
+  channel?: string | null;
+  note?: string | null;
+  /**
+   * Wird auf der Website hervorgehoben.
+   */
+  highlight?: boolean | null;
+  title?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Neuigkeiten und Aktionen. Erst „Veröffentlichen“ macht eine News auf der Website sichtbar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  title: string;
+  /**
+   * Ein, zwei Sätze. Stehen in der Übersicht, auf der Startseite und bei Google. Für kurze News reicht das.
+   */
+  excerpt: string;
+  /**
+   * Erscheint nur auf der Seite der News, unter dem Kurztext.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  /**
+   * Steht über der News. Die neueste steht oben.
+   */
+  publishedAt: string;
+  /**
+   * Letzter Tag, an dem die News in den Listen steht. Leer lassen = bleibt stehen, bis du sie löschst.
+   */
+  showUntil?: string | null;
+  /**
+   * Teil der Web-Adresse: /news/… Leer lassen = aus dem Titel.
+   */
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Kurz beschreiben, was zu sehen ist – wichtig für Google und Screenreader.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Alle Speisen und Getränke mit Preisen.
@@ -217,15 +320,22 @@ export interface Page {
   createdAt: string;
 }
 /**
+ * Fotos für /galerie. Viele auf einmal: „Mehrere Dateien hochladen“. Reihenfolge: in der Liste am Griff links ziehen – das erste Bild erscheint auf der Website groß.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "gallery".
  */
-export interface Media {
+export interface Gallery {
   id: number;
+  _order?: string | null;
   /**
    * Kurz beschreiben, was zu sehen ist – wichtig für Google und Screenreader.
    */
   alt: string;
+  /**
+   * Optional, steht unter dem Bild, z.B. „Derby-Abend im Oktober“.
+   */
+  caption?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -239,6 +349,8 @@ export interface Media {
   focalY?: number | null;
 }
 /**
+ * Wer sich im Admin anmelden darf – mit Benutzername und Passwort, ohne E-Mail. Passwort vergessen? Ein anderer Benutzer öffnet den Eintrag und klickt „Passwort ändern“.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -246,7 +358,8 @@ export interface User {
   id: number;
   updatedAt: string;
   createdAt: string;
-  email: string;
+  email?: string | null;
+  username: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
   salt?: string | null;
@@ -289,6 +402,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'games';
+        value: number | Game;
+      } | null)
+    | ({
+        relationTo: 'news';
+        value: number | News;
+      } | null)
+    | ({
         relationTo: 'menu-items';
         value: number | MenuItem;
       } | null)
@@ -299,6 +420,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'gallery';
+        value: number | Gallery;
       } | null)
     | ({
         relationTo: 'media';
@@ -352,6 +477,39 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "games_select".
+ */
+export interface GamesSelect<T extends boolean = true> {
+  kickoff?: T;
+  kickoff_tz?: T;
+  home?: T;
+  away?: T;
+  competition?: T;
+  channel?: T;
+  note?: T;
+  highlight?: T;
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  content?: T;
+  image?: T;
+  publishedAt?: T;
+  showUntil?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "menu-items_select".
  */
 export interface MenuItemsSelect<T extends boolean = true> {
@@ -398,6 +556,26 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery_select".
+ */
+export interface GallerySelect<T extends boolean = true> {
+  _order?: T;
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -422,6 +600,7 @@ export interface UsersSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   email?: T;
+  username?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;
   salt?: T;
@@ -584,7 +763,7 @@ export interface OpeningHour {
 export interface Homepage {
   id: number;
   /**
-   * Großes Bild oben auf der Startseite. Querformat wirkt am besten.
+   * Breites Foto unter der Begrüßung, z.B. ein Blick in die Kneipe. Querformat wirkt am besten. Ohne Bild bleibt die Stelle leer.
    */
   heroImage?: (number | null) | Media;
   welcomeTitle?: string | null;

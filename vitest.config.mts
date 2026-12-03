@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
+    globalSetup: ['./tests/global-setup.ts'],
     include: ['tests/int/**/*.int.spec.ts', 'src/**/*.test.ts'],
     // Eigene Testdatenbank, damit Tests nie die echte zentrale.db anfassen
     env: {

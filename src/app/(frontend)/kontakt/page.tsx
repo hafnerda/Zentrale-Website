@@ -38,7 +38,10 @@ export default async function ContactPage() {
             {contact?.phone && (
               <p>
                 Telefon:{' '}
-                <a href={telHref(contact.phone)} className="underline decoration-rot underline-offset-4">
+                <a
+                  href={telHref(contact.phone)}
+                  className="underline decoration-rot underline-offset-4"
+                >
                   {contact.phone}
                 </a>
               </p>
@@ -46,7 +49,10 @@ export default async function ContactPage() {
             {contact?.email && (
               <p>
                 E-Mail:{' '}
-                <a href={`mailto:${contact.email}`} className="underline decoration-rot underline-offset-4">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="underline decoration-rot underline-offset-4"
+                >
                   {contact.email}
                 </a>
               </p>

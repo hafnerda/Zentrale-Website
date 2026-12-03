@@ -6,6 +6,9 @@ export const Media: CollectionConfig = {
     singular: 'Bild',
     plural: 'Medien',
   },
+  admin: {
+    group: 'Inhalte',
+  },
   access: {
     read: () => true,
   },

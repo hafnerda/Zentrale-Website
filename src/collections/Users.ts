@@ -7,6 +7,7 @@ export const Users: CollectionConfig = {
     plural: 'Benutzer',
   },
   admin: {
+    group: 'System',
     useAsTitle: 'email',
   },
   auth: true,

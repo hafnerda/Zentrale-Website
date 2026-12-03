@@ -67,8 +67,11 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    'menu-items': MenuItem;
+    'menu-categories': MenuCategory;
+    pages: Page;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +79,11 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    'menu-items': MenuItemsSelect<false> | MenuItemsSelect<true>;
+    'menu-categories': MenuCategoriesSelect<false> | MenuCategoriesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +93,16 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+    'opening-hours': OpeningHour;
+    homepage: Homepage;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'opening-hours': OpeningHoursSelect<false> | OpeningHoursSelect<true>;
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -118,6 +132,113 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Alle Speisen und Getränke mit Preisen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu-items".
+ */
+export interface MenuItem {
+  id: number;
+  name: string;
+  /**
+   * Optional, z.B. Zutaten.
+   */
+  description?: string | null;
+  category: number | MenuCategory;
+  /**
+   * Kleinere Zahl = weiter oben.
+   */
+  order?: number | null;
+  /**
+   * Mehrere Preise bei verschiedenen Größen, z.B. 0,3 l und 0,5 l.
+   */
+  prices: {
+    size?: string | null;
+    price: number;
+    id?: string | null;
+  }[];
+  vegetarian?: boolean | null;
+  visible?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Abschnitte der Karte, z.B. Snacks, Bier vom Fass, Alkoholfrei.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu-categories".
+ */
+export interface MenuCategory {
+  id: number;
+  name: string;
+  area: 'food' | 'drinks';
+  /**
+   * Kleinere Zahl = weiter oben.
+   */
+  order?: number | null;
+  /**
+   * Erscheint klein unter der Überschrift, z.B. „Nur montags“.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Freie Textseiten wie Impressum und Datenschutz.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title: string;
+  /**
+   * Teil der Web-Adresse, z.B. „impressum“ → /impressum. Leer lassen = aus dem Titel.
+   */
+  slug: string;
+  showInFooter?: boolean | null;
+  description?: string | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Kurz beschreiben, was zu sehen ist – wichtig für Google und Screenreader.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -145,28 +266,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  /**
-   * Kurz beschreiben, was zu sehen ist – wichtig für Google und Screenreader.
-   */
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -190,12 +289,24 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'menu-items';
+        value: number | MenuItem;
+      } | null)
+    | ({
+        relationTo: 'menu-categories';
+        value: number | MenuCategory;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -241,6 +352,70 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu-items_select".
+ */
+export interface MenuItemsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  category?: T;
+  order?: T;
+  prices?:
+    | T
+    | {
+        size?: T;
+        price?: T;
+        id?: T;
+      };
+  vegetarian?: T;
+  visible?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "menu-categories_select".
+ */
+export interface MenuCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  area?: T;
+  order?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  showInFooter?: T;
+  description?: T;
+  content?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -261,24 +436,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -319,6 +476,249 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Name, Adresse und Kontakt – erscheint auf allen Seiten, im Footer und bei Google.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  name: string;
+  slogan?: string | null;
+  /**
+   * Erscheint bei Google und wenn jemand den Link teilt. Am besten 1–2 Sätze.
+   */
+  description?: string | null;
+  logo?: (number | null) | Media;
+  logoOnDark?: (number | null) | Media;
+  /**
+   * Wird angezeigt, wenn jemand die Seite per WhatsApp oder Facebook teilt.
+   */
+  shareImage?: (number | null) | Media;
+  address: {
+    street: string;
+    district?: string | null;
+    postalCode: string;
+    city: string;
+  };
+  contact?: {
+    phone?: string | null;
+    email?: string | null;
+  };
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Liegt „bis“ vor „von“ (z.B. 16:00 bis 01:00), gilt die Zeit bis in die Nacht hinein. Sondertage gehen immer vor dem Wochenplan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opening-hours".
+ */
+export interface OpeningHour {
+  id: number;
+  weekly?: {
+    monday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    tuesday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    wednesday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    thursday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    friday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    saturday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+    sunday?: {
+      open?: boolean | null;
+      from?: string | null;
+      to?: string | null;
+    };
+  };
+  /**
+   * Zum Beispiel Heiligabend geschlossen oder früher auf für ein Topspiel. Vergangene Sondertage werden auf der Website nicht mehr angezeigt.
+   */
+  specialDays?:
+    | {
+        date: string;
+        type: 'closed' | 'custom';
+        from?: string | null;
+        to?: string | null;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Texte und Bild für die Startseite.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  /**
+   * Großes Bild oben auf der Startseite. Querformat wirkt am besten.
+   */
+  heroImage?: (number | null) | Media;
+  welcomeTitle?: string | null;
+  welcomeText?: string | null;
+  menuImage?: (number | null) | Media;
+  sportTitle?: string | null;
+  /**
+   * Welche Ligen und Sender ihr zeigt. Erscheint auf der Startseite.
+   */
+  sportText?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  name?: T;
+  slogan?: T;
+  description?: T;
+  logo?: T;
+  logoOnDark?: T;
+  shareImage?: T;
+  address?:
+    | T
+    | {
+        street?: T;
+        district?: T;
+        postalCode?: T;
+        city?: T;
+      };
+  contact?:
+    | T
+    | {
+        phone?: T;
+        email?: T;
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "opening-hours_select".
+ */
+export interface OpeningHoursSelect<T extends boolean = true> {
+  weekly?:
+    | T
+    | {
+        monday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        tuesday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        wednesday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        thursday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        friday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        saturday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+        sunday?:
+          | T
+          | {
+              open?: T;
+              from?: T;
+              to?: T;
+            };
+      };
+  specialDays?:
+    | T
+    | {
+        date?: T;
+        type?: T;
+        from?: T;
+        to?: T;
+        reason?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  heroImage?: T;
+  welcomeTitle?: T;
+  welcomeText?: T;
+  menuImage?: T;
+  sportTitle?: T;
+  sportText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -6,8 +6,14 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
-import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { MenuCategories } from './collections/MenuCategories'
+import { MenuItems } from './collections/MenuItems'
+import { Pages } from './collections/Pages'
+import { Users } from './collections/Users'
+import { Homepage } from './globals/Homepage'
+import { OpeningHours } from './globals/OpeningHours'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -26,7 +32,8 @@ export default buildConfig({
     supportedLanguages: { de },
     fallbackLanguage: 'de',
   },
-  collections: [Users, Media],
+  collections: [MenuItems, MenuCategories, Pages, Media, Users],
+  globals: [SiteSettings, OpeningHours, Homepage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

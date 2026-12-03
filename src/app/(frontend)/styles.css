@@ -1,1 +1,71 @@
 @import 'tailwindcss';
+
+/*
+ * Farben der Zentrale – abgeleitet aus Logo und Kneipe:
+ * dunkles Eichenholz statt Schwarz, Schaum-Creme für Text, Logo-Rot, Biergold, Bierdeckel-Karton.
+ */
+@theme {
+  --color-eiche: #261a13;
+  --color-tresen: #33231a;
+  --color-maserung: #4a3426;
+  --color-schaum: #f5ede0;
+  --color-kreide: #c9b9a5;
+  --color-rot: #b30f0b;
+  --color-rot-hell: #e2483f;
+  --color-gold: #e8ae45;
+  --color-deckel: #efe3cc;
+  --color-tinte: #2a1a12;
+}
+
+@theme inline {
+  --font-display: var(--font-big-shoulders), 'Arial Narrow', sans-serif;
+  --font-body: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-eiche);
+    color: var(--color-schaum);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-rot);
+    color: var(--color-schaum);
+  }
+}
+
+/* Der Bierdeckel landet einmal beim Laden leicht schräg auf dem Tisch */
+@keyframes deckel-landen {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-16deg) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-6deg) scale(1);
+  }
+}
+
+.deckel {
+  transform: rotate(-6deg);
+  animation: deckel-landen 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deckel {
+    animation: none;
+  }
+}

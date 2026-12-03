@@ -1,6 +1,6 @@
 # Zentrale-Website: Neubau mit Payload CMS + Next.js (vorerst nur lokal)
 
-Stand: 03.12.2026 · Fassung 2 · **Etappe 0 erledigt** (03.12.2026)
+Stand: 03.12.2026 · Fassung 2 · **Etappe 0 und 1 erledigt** (03.12.2026)
 
 ## Neu gegenüber Fassung 1
 
@@ -188,7 +188,25 @@ Nach jeder Etappe schauen wir gemeinsam drauf, bevor die nächste startet.
 **Fertig, wenn:** `npm run dev` startet, http://localhost:3000/admin zeigt die deutsche Anmeldung, erster
 Benutzer lässt sich anlegen.
 
-### Etappe 1 – Das Wichtigste: offen? essen? wo?
+### Etappe 1 – Das Wichtigste: offen? essen? wo? ✅
+
+> Erledigt am 03.12.2026. Startseite mit Öffnungsstatus als Bierdeckel (rot = offen), Öffnungszeiten,
+> kommenden Sondertagen, Anfahrt, Snack-Vorschau und „Sport bei uns“; dazu `/karte`, `/kontakt`,
+> `/[slug]` (Impressum, Datenschutz), Header, Footer, eigene 404-Seite, Favicon aus dem Logo-Stern,
+> Google-Daten (Titel, Beschreibung, Vorschaubild, schema.org `BarOrPub` mit Sondertagen).
+> Design: Farben Eiche/Tresen/Schaum mit Logo-Rot `#b30f0b` und Gold, Schriften Big Shoulders und
+> Archivo, lokal ausgeliefert (keine Google-Server beim Seitenaufruf).
+> Admin: Uhrzeiten dürfen locker eingegeben werden (`7.30`, `23` → `07:30`, `23:00`), falsche Zeiten
+> und gleiche Von/Bis-Zeiten werden mit deutscher Meldung abgelehnt, Sondertage heißen in der Liste
+> z.B. „Do, 24.12.2026 – geschlossen (Heiligabend)“, Seiten-Adressen wie `/karte` sind gesperrt.
+> Abweichungen: `Zentrale-Bild-2.jpg` gibt es auf der alten Seite nicht mehr (404) → stattdessen das
+> Schnitzel-Foto `Unbenannt.jpg`. Neues Feld „Bild beim Hinweis auf die Karte“ auf der Startseite.
+> Helle Logo-Variante für den dunklen Hintergrund selbst erzeugt (schwarzes „kneipe“ → Schaum-Farbe).
+> Noch zu prüfen/ersetzen: Begrüßungstext (Entwurf), Sport-Text, Getränke, Impressum, Datenschutz
+> (alle „[PLATZHALTER]“), E-Mail bleibt leer bis bestätigt.
+> Geprüft: 64 Tests grün, Lint ohne Fehler, TypeScript ohne Fehler, `npm run build` ok; Seed zweimal
+> ausgeführt ohne Dubletten; Änderung im Admin (Zeit, Sondertag, ausgeblendeter Artikel) nach Neuladen
+> sichtbar; unbekannte Adresse → 404; keine Fehler in der Browser-Konsole.
 
 1. Globals: Stammdaten, Öffnungszeiten mit Sondertagen, Startseite
 2. Collections: Benutzer, Medien, Kartenkategorien, Karte, Seiten

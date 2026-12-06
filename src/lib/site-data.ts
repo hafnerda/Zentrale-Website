@@ -29,7 +29,12 @@ export const getSiteData = cache(async () => {
     payload.findGlobal({ slug: 'opening-hours' }),
     payload.findGlobal({ slug: 'homepage', depth: 1 }),
   ])
-  return { settings, hours: toOpeningHours(openingHours), homepage }
+  return {
+    settings,
+    hours: toOpeningHours(openingHours),
+    hoursNote: openingHours.note || null,
+    homepage,
+  }
 })
 
 export const getFooterPages = cache(async () => {

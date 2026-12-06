@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
-import { GalleryGrid, type GalleryImage } from '@/components/GalleryGrid'
+import { GalleryGrid } from '@/components/GalleryGrid'
+import { toGalleryImages } from '@/lib/gallery'
 import { getGallery, getSiteData } from '@/lib/site-data'
 
 export const metadata: Metadata = {
@@ -10,16 +11,7 @@ export const metadata: Metadata = {
 
 export default async function GalleryPage() {
   const [{ settings }, docs] = await Promise.all([getSiteData(), getGallery()])
-  const images: GalleryImage[] = docs
-    .filter((doc) => doc.url)
-    .map((doc) => ({
-      id: doc.id,
-      url: doc.url as string,
-      width: doc.width ?? 1600,
-      height: doc.height ?? 1200,
-      alt: doc.alt,
-      caption: doc.caption ?? null,
-    }))
+  const images = toGalleryImages(docs)
   const facebook = settings.social?.facebook
 
   return (

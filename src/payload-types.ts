@@ -247,6 +247,10 @@ export interface MenuItem {
    * Optional, z.B. Zutaten.
    */
   description?: string | null;
+  /**
+   * Nummern von der Seite „Zusatzstoffe & Allergene“, mit Komma getrennt. Erscheinen klein hinter dem Namen.
+   */
+  additives?: string | null;
   category: number | MenuCategory;
   /**
    * Kleinere Zahl = weiter oben.
@@ -515,6 +519,7 @@ export interface NewsSelect<T extends boolean = true> {
 export interface MenuItemsSelect<T extends boolean = true> {
   name?: T;
   description?: T;
+  additives?: T;
   category?: T;
   order?: T;
   prices?:
@@ -739,6 +744,10 @@ export interface OpeningHour {
     };
   };
   /**
+   * Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, an Feiertagen und Bundesliga-Tagen zusätzlich einen Sondertag eintragen.
+   */
+  note?: string | null;
+  /**
    * Zum Beispiel Heiligabend geschlossen oder früher auf für ein Topspiel. Vergangene Sondertage werden auf der Website nicht mehr angezeigt.
    */
   specialDays?:
@@ -870,6 +879,7 @@ export interface OpeningHoursSelect<T extends boolean = true> {
               to?: T;
             };
       };
+  note?: T;
   specialDays?:
     | T
     | {

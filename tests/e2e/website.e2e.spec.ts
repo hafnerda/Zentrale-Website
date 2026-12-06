@@ -12,6 +12,32 @@ test('Startseite zeigt den Öffnungsstatus und die Navigation', async ({ page })
   }
 })
 
+test('Startseite zeigt die Galerie und keinen eigenen Öffnungszeiten-Abschnitt mehr', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const gallery = page.getByRole('region', { name: 'Galerie' })
+  await expect(gallery).toBeVisible()
+  await expect(gallery.getByRole('link', { name: 'Alle Bilder' })).toHaveAttribute(
+    'href',
+    '/galerie',
+  )
+  await expect(page.getByRole('heading', { name: 'So findest du uns' })).toHaveCount(0)
+  await expect(page.locator('main').getByRole('heading', { name: 'Öffnungszeiten' })).toHaveCount(0)
+})
+
+test('Karte: Getränke aus der Canva-Karte und Link zu den Zusatzstoffen', async ({ page }) => {
+  await page.goto('/karte')
+  await expect(page.getByRole('heading', { level: 3, name: 'Fassbier' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 3, name: 'Unsere Standards' })).toBeVisible()
+
+  await page.getByRole('link', { name: 'Zusatzstoffe & Allergene' }).click()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Zusatzstoffe & Allergene' }),
+  ).toBeVisible()
+  await expect(page.getByText('mit Konservierungsstoff')).toBeVisible()
+})
+
 test('Navigation führt zu allen Hauptseiten', async ({ page }) => {
   const pages = [
     ['Spiele', 'Spiele'],
@@ -39,7 +65,15 @@ test('Seite passt aufs Handy, ohne seitlich zu scrollen', async ({ page }) => {
   // Schmalste übliche Handybreite. Hinweis: Im Projekt „handy“ zoomt der Browser heraus und
   // verdeckt Überbreite – der Lauf im Projekt „desktop“ mit 320 px fängt sie zuverlässig.
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const path of ['/', '/spiele', '/karte', '/news', '/galerie', '/kontakt']) {
+  for (const path of [
+    '/',
+    '/spiele',
+    '/karte',
+    '/news',
+    '/galerie',
+    '/kontakt',
+    '/zusatzstoffe-allergene',
+  ]) {
     await page.goto(path)
     const tooWide = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,

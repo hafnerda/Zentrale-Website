@@ -54,3 +54,6 @@ node_modules/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Original-Fotos (verkleinerte Fassungen liegen in seed/assets/galerie)
+/fotos

@@ -19,7 +19,8 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm test` | Führt die Tests aus (eigene Testdatenbank, die echten Daten bleiben unberührt) |
 | `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
-| `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Snackkarte, Logos …). Füllt nur, was leer ist – überschreibt nichts |
+| `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Karte, Galerie-Fotos, Logos …). Füllt nur, was leer ist – überschreibt nichts |
+| `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen ein und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
 | `npm run generate:types` | Erzeugt die TypeScript-Typen neu, nachdem sich Felder im Admin geändert haben |
 | `npm run generate:importmap` | Nötig, nachdem eigene Admin-Bausteine (z.B. unter `src/components/admin/`) dazukommen |
 | `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |
@@ -37,7 +38,11 @@ Inhalte mit „[PLATZHALTER]“ sind erfunden und müssen vor dem Livegang erset
 Admin → Inhalte → Galerie → „Mehrere Dateien hochladen“: Fotos auswählen, je Foto kurz beschreiben,
 was zu sehen ist, speichern. Große Handyfotos werden beim Hochladen automatisch verkleinert.
 Die Reihenfolge änderst du in der Liste am Griff links (ziehen, oder per Tastatur: Leertaste,
-Pfeiltaste, Leertaste). Das erste Bild erscheint auf /galerie groß.
+Pfeiltaste, Leertaste). Das erste Bild erscheint auf /galerie groß, die ersten neun stehen auch auf
+der Startseite.
+
+Die Original-Fotos liegen in `fotos/` (nicht in Git, zu groß). Verkleinerte Fassungen für die
+Startdaten liegen in `seed/assets/galerie/`, die Liste mit Bildbeschreibungen in `src/seed/galerie.ts`.
 
 Für Google gibt es automatisch `/sitemap.xml` und `/robots.txt`; der Admin-Bereich ist dort ausgenommen.
 
@@ -53,7 +58,8 @@ Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da.
 | `docker compose down` | Stoppt die Seite, Daten und Bilder bleiben |
 | `docker compose down -v` | Stoppt und löscht Daten und Bilder – nächster Start ist wie neu |
 
-Nach Code-Änderungen wieder `docker compose up --build -d`. Haben sich Felder geändert, vorher
+Nach Code-Änderungen wieder `docker compose up --build -d`. Läuft im Docker-Volume noch eine Datenbank
+von vor dem 06.12.2026, danach einmal `docker compose exec web npm run seed:update`. Haben sich Felder geändert, vorher
 `npm run migrate:create` ausführen – sonst fehlen in der Docker-Datenbank die neuen Spalten.
 Im Log steht „Local: http://localhost:3000“ – das ist der Port *im* Container, von außen gilt 3200.
 

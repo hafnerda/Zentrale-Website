@@ -20,6 +20,16 @@ export const MenuItems: CollectionConfig = {
       admin: { description: 'Optional, z.B. Zutaten.' },
     },
     {
+      name: 'additives',
+      label: 'Zusatzstoffe (Nummern)',
+      type: 'text',
+      admin: {
+        placeholder: 'z.B. 1, 3, 9',
+        description:
+          'Nummern von der Seite „Zusatzstoffe & Allergene“, mit Komma getrennt. Erscheinen klein hinter dem Namen.',
+      },
+    },
+    {
       type: 'row',
       fields: [
         {

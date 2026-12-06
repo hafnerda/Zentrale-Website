@@ -41,7 +41,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [{ settings, hours }, pages] = await Promise.all([getSiteData(), getFooterPages()])
+  const [{ settings, hours, hoursNote }, pages] = await Promise.all([
+    getSiteData(),
+    getFooterPages(),
+  ])
   const now = new Date()
   const logoOnDark = asMedia(settings.logoOnDark) ?? asMedia(settings.logo)
   const logo = asMedia(settings.logo)
@@ -77,6 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteFooter
           settings={settings}
           weekly={formatWeeklyHours(hours.weekly)}
+          hoursNote={hoursNote}
           specialDays={getUpcomingSpecialDays(now, hours.specialDays, 14)}
           pages={pages}
         />

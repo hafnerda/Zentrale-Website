@@ -3,16 +3,7 @@
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { stepIndex } from '@/lib/gallery'
-
-export type GalleryImage = {
-  id: number
-  url: string
-  width: number
-  height: number
-  alt: string
-  caption: string | null
-}
+import { stepIndex, type GalleryImage } from '@/lib/gallery'
 
 const SWIPE_DISTANCE = 50
 
@@ -20,7 +11,14 @@ const SWIPE_DISTANCE = 50
  * Bilderraster mit Großansicht. Ohne JavaScript öffnen die Links das Bild direkt,
  * mit JavaScript eine Großansicht zum Blättern (Pfeiltasten, Wischen, Esc schließt).
  */
-export function GalleryGrid({ images }: { images: GalleryImage[] }) {
+export function GalleryGrid({
+  images,
+  priority = true,
+}: {
+  images: GalleryImage[]
+  /** Aus, wenn das Raster weiter unten auf der Seite steht */
+  priority?: boolean
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const touchStartX = useRef<number | null>(null)
@@ -82,7 +80,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
                     ? '(min-width: 1024px) 50vw, (min-width: 640px) 66vw, 100vw'
                     : '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'
                 }
-                priority={index < 3}
+                priority={priority && index < 3}
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
             </a>

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 
+import Link from 'next/link'
+
 import { MenuList } from '@/components/MenuList'
 import { getMenu, type MenuSection } from '@/lib/site-data'
+import { ADDITIVES_PAGE_SLUG } from '@/lib/slugs'
 
 export const metadata: Metadata = {
   title: 'Karte',
@@ -59,6 +62,17 @@ export default async function MenuPage() {
         <div className="mt-12 space-y-16">
           <Area id="speisen" title="Speisen" sections={food} />
           <Area id="getraenke" title="Getränke" sections={drinks} />
+          <p className="border-t border-maserung pt-6 text-kreide">
+            Die kleinen Zahlen hinter den Namen stehen für Zusatzstoffe. Alle Hinweise findest du
+            auf der Seite{' '}
+            <Link
+              href={`/${ADDITIVES_PAGE_SLUG}`}
+              className="font-semibold text-schaum underline decoration-rot decoration-2 underline-offset-4"
+            >
+              Zusatzstoffe & Allergene
+            </Link>
+            .
+          </p>
         </div>
       )}
     </div>

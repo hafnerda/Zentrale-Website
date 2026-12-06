@@ -10,6 +10,12 @@ export function MenuList({ items }: { items: MenuItem[] }) {
           <div className="flex items-baseline gap-3">
             <span className="font-semibold">
               {item.name}
+              {item.additives && (
+                <sup className="ml-0.5 text-xs font-medium text-kreide">
+                  <span className="sr-only">Zusatzstoffe: </span>
+                  {item.additives.replace(/\s+/g, '')}
+                </sup>
+              )}
               {/* Hinweis nur, wenn der Name es nicht schon sagt */}
               {item.vegetarian && !/vegetarisch/i.test(item.name) && (
                 <span className="ml-2 text-sm font-medium text-gold">vegetarisch</span>
@@ -29,7 +35,9 @@ export function MenuList({ items }: { items: MenuItem[] }) {
             </span>
           </div>
           {item.description && (
-            <p className="mt-0.5 max-w-[60ch] text-[0.95rem] text-kreide">{item.description}</p>
+            <p className="mt-0.5 max-w-[60ch] text-[0.95rem] whitespace-pre-line text-kreide">
+              {item.description}
+            </p>
           )}
         </li>
       ))}

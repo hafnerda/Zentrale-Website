@@ -10,6 +10,9 @@ export const RESERVED_SLUGS = [
   'spiele',
 ]
 
+/** Textseite mit den Zusatzstoffen und Allergenen, auf die /karte verlinkt */
+export const ADDITIVES_PAGE_SLUG = 'zusatzstoffe-allergene'
+
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
 /** „Über uns“ → „ueber-uns“ */

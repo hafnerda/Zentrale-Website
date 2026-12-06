@@ -46,6 +46,16 @@ export const OpeningHours: GlobalConfig = {
       fields: WEEKDAY_ORDER.map(dayGroup),
     },
     {
+      name: 'note',
+      label: 'Hinweis unter den Öffnungszeiten',
+      type: 'text',
+      admin: {
+        placeholder: 'z.B. Feiertags 17:00–23:00 Uhr. Bei Bundesliga Sa + So schon ab 15:00 Uhr.',
+        description:
+          'Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, an Feiertagen und Bundesliga-Tagen zusätzlich einen Sondertag eintragen.',
+      },
+    },
+    {
       name: 'specialDays',
       label: 'Sondertage',
       labels: { singular: 'Sondertag', plural: 'Sondertage' },

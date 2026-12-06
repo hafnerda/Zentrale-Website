@@ -8,11 +8,12 @@ import { SpecialDays } from './OpeningHoursList'
 type Props = {
   settings: SiteSetting
   weekly: WeeklyRow[]
+  hoursNote: string | null
   specialDays: UpcomingSpecialDay[]
   pages: { title: string; slug: string }[]
 }
 
-export function SiteFooter({ settings, weekly, specialDays, pages }: Props) {
+export function SiteFooter({ settings, weekly, hoursNote, specialDays, pages }: Props) {
   const { address, contact, social } = settings
 
   return (
@@ -59,6 +60,7 @@ export function SiteFooter({ settings, weekly, specialDays, pages }: Props) {
                 </div>
               ))}
             </dl>
+            {hoursNote && <p className="mt-2 text-sm text-kreide">{hoursNote}</p>}
           </div>
           <SpecialDays days={specialDays} />
         </div>

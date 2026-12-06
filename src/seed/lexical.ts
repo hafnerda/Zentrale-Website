@@ -1,6 +1,6 @@
 /**
  * Baut einfache Lexical-Inhalte (Payloads Editor-Format) für die Startdaten.
- * Nur Überschriften und Absätze – mehr brauchen die Platzhalterseiten nicht.
+ * Nur Überschriften, Absätze und einfache Aufzählungen – mehr brauchen die Startseiten nicht.
  */
 
 const textNode = (text: string) => ({
@@ -30,6 +30,22 @@ export const paragraph = (text: string) => ({
   children: [textNode(text)],
 })
 
-export const richText = (...children: ReturnType<typeof heading | typeof paragraph>[]) => ({
+export const list = (items: string[]) => ({
+  ...blockBase,
+  type: 'list',
+  listType: 'bullet' as const,
+  start: 1,
+  tag: 'ul' as const,
+  children: items.map((text, index) => ({
+    ...blockBase,
+    type: 'listitem',
+    value: index + 1,
+    children: [textNode(text)],
+  })),
+})
+
+export const richText = (
+  ...children: ReturnType<typeof heading | typeof paragraph | typeof list>[]
+) => ({
   root: { ...blockBase, type: 'root', children },
 })

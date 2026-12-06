@@ -2,35 +2,40 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ContactActions } from '@/components/ContactActions'
+import { GalleryGrid } from '@/components/GalleryGrid'
 import { NextGames } from '@/components/GameList'
 import { MenuList } from '@/components/MenuList'
 import { NewsList } from '@/components/NewsList'
-import { SpecialDays, WeeklyHours } from '@/components/OpeningHoursList'
 import { StatusCoaster } from '@/components/StatusCoaster'
-import { routeUrl } from '@/lib/format'
-import { getOpeningStatus, toBerlinParts, weekdayOf } from '@/lib/opening-hours'
+import { toGalleryImages } from '@/lib/gallery'
+import { getOpeningStatus } from '@/lib/opening-hours'
+import { describeStatus } from '@/lib/opening-hours-display'
 import {
-  describeStatus,
-  formatWeeklyHours,
-  getUpcomingSpecialDays,
-} from '@/lib/opening-hours-display'
-import { asMedia, getCurrentNews, getMenu, getSiteData, getUpcomingGames } from '@/lib/site-data'
+  asMedia,
+  getCurrentNews,
+  getGallery,
+  getMenu,
+  getSiteData,
+  getUpcomingGames,
+} from '@/lib/site-data'
+
+/** So viele Fotos zeigt die Startseite: füllt das Raster mit großem erstem Bild ohne Lücke */
+const HOME_GALLERY_COUNT = 9
 
 export default async function HomePage() {
   const now = new Date()
-  const [{ settings, hours, homepage }, menu, games, news] = await Promise.all([
+  const [{ settings, hours, homepage }, menu, games, news, galleryDocs] = await Promise.all([
     getSiteData(),
     getMenu(),
     getUpcomingGames(now, 3),
     getCurrentNews(now, 3),
+    getGallery(),
   ])
   const status = getOpeningStatus(now, hours)
-  const today = weekdayOf(toBerlinParts(now).dateKey)
-  const specialDays = getUpcomingSpecialDays(now, hours.specialDays, 14)
+  const photos = toGalleryImages(galleryDocs).slice(0, HOME_GALLERY_COUNT)
   const menuImage = asMedia(homepage.menuImage)
   const heroImage = asMedia(homepage.heroImage)
   const snacks = menu.food[0]?.items.slice(0, 4) ?? []
-  const { address } = settings
 
   return (
     <>
@@ -90,37 +95,12 @@ export default async function HomePage() {
         </div>
       )}
 
-      <section
-        aria-labelledby="oeffnungszeiten"
-        className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2"
-      >
-        <div className="space-y-6">
-          <h2 id="oeffnungszeiten" className="font-display text-4xl font-extrabold">
-            Öffnungszeiten
-          </h2>
-          <WeeklyHours rows={formatWeeklyHours(hours.weekly)} today={today} />
-          <SpecialDays days={specialDays} title="Abweichende Zeiten in den nächsten zwei Wochen" />
-        </div>
-        <div className="space-y-4">
-          <h2 className="font-display text-4xl font-extrabold">So findest du uns</h2>
-          <address className="text-lg not-italic">
-            {address.street}
-            <br />
-            {address.postalCode} {address.city}
-            {address.district ? ` (${address.district})` : ''}
-          </address>
-          <p>
-            <a
-              href={routeUrl(address)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline decoration-rot decoration-2 underline-offset-4"
-            >
-              Route in Google Maps planen
-            </a>
-          </p>
-        </div>
-      </section>
+      {photos.length > 0 && (
+        <section aria-labelledby="galerie" className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
+          <SectionHeading id="galerie" title="Galerie" href="/galerie" linkText="Alle Bilder" />
+          <GalleryGrid images={photos} priority={false} />
+        </section>
+      )}
 
       {snacks.length > 0 && (
         <section

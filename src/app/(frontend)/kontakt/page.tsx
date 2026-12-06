@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 
 export default async function ContactPage() {
-  const { settings, hours } = await getSiteData()
+  const { settings, hours, hoursNote } = await getSiteData()
   const now = new Date()
   const { address, contact } = settings
 
@@ -69,6 +69,7 @@ export default async function ContactPage() {
             rows={formatWeeklyHours(hours.weekly)}
             today={weekdayOf(toBerlinParts(now).dateKey)}
           />
+          {hoursNote && <p className="text-kreide">{hoursNote}</p>}
           <SpecialDays
             days={getUpcomingSpecialDays(now, hours.specialDays, 14)}
             title="Abweichende Zeiten in den nächsten zwei Wochen"

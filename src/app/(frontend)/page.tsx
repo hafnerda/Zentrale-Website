@@ -95,13 +95,6 @@ export default async function HomePage() {
         </div>
       )}
 
-      {photos.length > 0 && (
-        <section aria-labelledby="galerie" className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
-          <SectionHeading id="galerie" title="Galerie" href="/galerie" linkText="Alle Bilder" />
-          <GalleryGrid images={photos} priority={false} />
-        </section>
-      )}
-
       {snacks.length > 0 && (
         <section
           aria-labelledby="kueche"
@@ -134,6 +127,13 @@ export default async function HomePage() {
               </Link>
             </p>
           </div>
+        </section>
+      )}
+
+      {photos.length > 0 && (
+        <section aria-labelledby="galerie" className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
+          <SectionHeading id="galerie" title="Galerie" href="/galerie" linkText="Alle Bilder" />
+          <GalleryGrid images={photos} priority={false} />
         </section>
       )}
 

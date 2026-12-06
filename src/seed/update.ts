@@ -1,6 +1,6 @@
 /**
  * Umbau Dezember 2026 für eine bestehende Datenbank: neue Karte, Fotos in der Galerie,
- * Öffnungszeiten laut Canva-Karte und die Seite „Zusatzstoffe & Allergene“.
+ * Öffnungszeiten laut Canva-Karte, die Seite „Zusatzstoffe & Allergene“ und die E-Mail-Adresse.
  *
  * Aufruf: `npm run seed:update` (im Docker-Container: `docker compose exec web npm run seed:update`)
  *
@@ -10,7 +10,7 @@
 import { getPayload, type Payload } from 'payload'
 
 import config from '@payload-config'
-import { HOURS_NOTE, WEEKLY_HOURS, additivesPage } from './hinweise'
+import { CONTACT_EMAIL, HOURS_NOTE, WEEKLY_HOURS, additivesPage } from './hinweise'
 import {
   addGalleryPhotos,
   addSchnitzelPhoto,
@@ -75,6 +75,19 @@ async function updateOpeningHours(payload: Payload) {
   if (holidays.length > 0) log(`Öffnungszeiten: ${holidays.length} Feiertage eingetragen`)
 }
 
+async function updateEmail(payload: Payload) {
+  const settings = await payload.findGlobal({ slug: 'site-settings' })
+  if (settings.contact?.email) {
+    log('E-Mail ist schon eingetragen – nichts zu tun')
+    return
+  }
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: { contact: { ...settings.contact, email: CONTACT_EMAIL } },
+  })
+  log(`E-Mail eingetragen: ${CONTACT_EMAIL}`)
+}
+
 async function update() {
   const payload = await getPayload({ config })
   console.log('Umbau Dezember 2026 wird eingespielt …')
@@ -83,6 +96,7 @@ async function update() {
   await updateGallery(payload)
   await updateOpeningHours(payload)
   await ensurePage(payload, additivesPage())
+  await updateEmail(payload)
 
   console.log('Fertig.')
 }

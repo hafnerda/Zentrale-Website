@@ -20,7 +20,7 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
 | `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Karte, Galerie-Fotos, Logos …). Füllt nur, was leer ist – überschreibt nichts |
-| `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen ein und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
+| `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen und die E-Mail-Adresse ein (wenn noch keine da ist) und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
 | `npm run generate:types` | Erzeugt die TypeScript-Typen neu, nachdem sich Felder im Admin geändert haben |
 | `npm run generate:importmap` | Nötig, nachdem eigene Admin-Bausteine (z.B. unter `src/components/admin/`) dazukommen |
 | `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |

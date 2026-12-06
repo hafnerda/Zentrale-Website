@@ -1,6 +1,7 @@
 import type { StatusText } from '@/lib/opening-hours-display'
 
-const RING_TEXT = 'Zentrale Kneipe – Burgplatz 1 – Reutlingen – '
+// Einmal rundherum; Großbuchstaben mit weitem Abstand füllen den Ring
+const RING_TEXT = 'Zentrale Kneipe · Burgplatz 1 · Reutlingen ·'
 
 /**
  * Öffnungsstatus als Bierdeckel: runder Karton, rote Randschrift, leicht schräg.
@@ -20,13 +21,13 @@ export function StatusCoaster({ status, isOpen }: { status: StatusText; isOpen: 
         <circle cx="150" cy="150" r="108" fill="none" stroke={ring} strokeWidth="1" />
         <text
           fill={ring}
-          fontSize="12.5"
+          fontSize="14"
           fontWeight="600"
-          style={{ fontFamily: 'var(--font-body)' }}
-          textLength="760"
+          style={{ fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}
+          textLength="755"
           lengthAdjust="spacing"
         >
-          <textPath href="#deckel-ring">{RING_TEXT.repeat(2)}</textPath>
+          <textPath href="#deckel-ring">{RING_TEXT}</textPath>
         </text>
       </svg>
 

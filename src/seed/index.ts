@@ -12,7 +12,13 @@ import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
 import { berlinDateTime } from '@/lib/games'
 import { addDays, toBerlinParts, weekdayOf, type WeekdayKey } from '@/lib/opening-hours'
-import { HOURS_NOTE, WEEKLY_HOURS, additivesPage, holidaySpecialDays } from './hinweise'
+import {
+  CONTACT_EMAIL,
+  HOURS_NOTE,
+  WEEKLY_HOURS,
+  additivesPage,
+  holidaySpecialDays,
+} from './hinweise'
 import {
   PLACEHOLDER,
   addGalleryPhotos,
@@ -147,8 +153,7 @@ async function seed() {
           postalCode: '72764',
           city: 'Reutlingen',
         },
-        // E-Mail bewusst leer: email@zentrale-rt.com ist nicht bestätigt
-        contact: { phone: '07121 1394604', email: null },
+        contact: { phone: '07121 1394604', email: CONTACT_EMAIL },
         social: {
           facebook: 'https://www.facebook.com/people/Zentrale/100069226243568/',
           instagram: null,

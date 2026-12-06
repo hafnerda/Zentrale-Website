@@ -5,6 +5,9 @@
 import { ADDITIVES_PAGE_SLUG } from '@/lib/slugs'
 import { heading, list, paragraph, richText } from './lexical'
 
+/** Vom Schild im Schaufenster, vom Nutzer bestätigt am 06.12.2026 (auf der Canva-Seite steht keine) */
+export const CONTACT_EMAIL = 'email@zentrale-rt.com'
+
 const day = (from: string, to: string) => ({ open: true, from, to })
 
 /** Wochenplan laut Canva: Mo–Do 17–24, Fr+Sa 17–02, So 17–23 Uhr */

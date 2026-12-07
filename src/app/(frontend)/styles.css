@@ -47,20 +47,21 @@
   }
 }
 
-/* Der Bierdeckel landet einmal beim Laden leicht schräg auf dem Tisch */
+/* Der Bierdeckel landet einmal beim Laden, dreht sich dabei nach rechts und bleibt leicht
+   nach rechts geneigt liegen */
 @keyframes deckel-landen {
   from {
     opacity: 0;
-    transform: translateY(-14px) rotate(-16deg) scale(1.04);
+    transform: translateY(-14px) rotate(-4deg) scale(1.04);
   }
   to {
     opacity: 1;
-    transform: translateY(0) rotate(-6deg) scale(1);
+    transform: translateY(0) rotate(6deg) scale(1);
   }
 }
 
 .deckel {
-  transform: rotate(-6deg);
+  transform: rotate(6deg);
   animation: deckel-landen 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 

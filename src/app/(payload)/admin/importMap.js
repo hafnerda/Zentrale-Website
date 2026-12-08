@@ -22,6 +22,7 @@ import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997e
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SpecialDayRowLabel as SpecialDayRowLabel_696b1876b046dc57b23e8d931f4be63b } from '../../../components/admin/SpecialDayRowLabel'
+import { LoginHint as LoginHint_8fe52e9ccf20462d2f5ce8ab5fe9e79b } from '../../../components/admin/LoginHint'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -50,5 +51,6 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/SpecialDayRowLabel#SpecialDayRowLabel": SpecialDayRowLabel_696b1876b046dc57b23e8d931f4be63b,
+  "/components/admin/LoginHint#LoginHint": LoginHint_8fe52e9ccf20462d2f5ce8ab5fe9e79b,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

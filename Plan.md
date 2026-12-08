@@ -315,6 +315,19 @@ richtigen Zeit.
 > Benutzer angelegt, ab- und mit „JENS“ wieder angemeldet, „Passwort ändern“ bei anderem Benutzer
 > sichtbar; Lint, TypeScript, `npm run build` ok.
 
+### Passwort vergessen ohne E-Mail ✅
+
+> 03.12.2026: Payloads Link „Passwort vergessen?“ versprach eine Mail, die nie ankommt → ausgeblendet,
+> `/admin/forgot` leitet zur Anmeldung um. Unter dem Anmeldeformular steht stattdessen: Ein anderer
+> Benutzer kann das Passwort im Admin neu setzen. Für den Fall, dass niemand mehr reinkommt:
+> `npm run passwort-neu -- <name>` (auch in Docker), fragt das Passwort verdeckt zweimal ab und hebt
+> die Sperre nach 5 Fehlversuchen auf.
+> Geprüft: 110 Tests (neu: Passwort setzen, altes ungültig, Sperre aufgehoben, unbekannter Name),
+> 16 Browser-Tests gegen `npm run dev` und Docker (neu: Umleitung), im Browser Anmeldeseite ohne Link
+> mit Hinweis; Befehl auf Wegwerf-Kopie: ohne Namen, verschiedene Eingaben, falscher Name, Erfolg
+> (altes Passwort 401, neues 200), im simulierten Terminal bleibt die Eingabe unsichtbar; im
+> Docker-Container lauffähig; Lint, TypeScript, `npm run build` ok.
+
 ---
 
 ## Überprüfung

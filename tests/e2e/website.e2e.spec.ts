@@ -120,6 +120,14 @@ test('Admin ist auf Deutsch, Anmeldung mit Benutzername statt E-Mail', async ({ 
   await expect(page.getByRole('textbox', { name: /E-Mail/ })).toHaveCount(0)
 })
 
+test('„Passwort vergessen“ (braucht E-Mail, gibt es nicht) leitet zur Anmeldung um', async ({
+  request,
+}) => {
+  const response = await request.get('/admin/forgot', { maxRedirects: 0 })
+  expect(response.status()).toBe(307)
+  expect(response.headers()['location']).toBe('/admin/login')
+})
+
 test('Google-Grundlagen: Sitemap, robots.txt und strukturierte Daten', async ({
   page,
   request,

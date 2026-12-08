@@ -19,6 +19,7 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm test` | Führt die Tests aus (eigene Testdatenbank, die echten Daten bleiben unberührt) |
 | `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
+| `npm run passwort-neu -- <name>` | Notfall: setzt das Passwort eines Benutzers neu, wenn sich niemand mehr anmelden kann |
 | `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Karte, Galerie-Fotos, Logos …). Füllt nur, was leer ist – überschreibt nichts |
 | `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen und die E-Mail-Adresse ein (wenn noch keine da ist) und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
 | `npm run generate:types` | Erzeugt die TypeScript-Typen neu, nachdem sich Felder im Admin geändert haben |
@@ -26,8 +27,18 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |
 
 Beim ersten Aufruf von http://localhost:3100/admin legst du den ersten Benutzer an – nur Benutzername
-und Passwort, keine E-Mail. Passwort vergessen? Ein anderer Benutzer setzt es im Admin unter
-Einstellungen → Benutzer → „Passwort ändern“ neu.
+und Passwort, keine E-Mail.
+
+**Passwort vergessen?** Ein anderer Benutzer setzt es im Admin unter Einstellungen → Benutzer →
+„Passwort ändern“ neu. Kommt niemand mehr rein (z.B. nur ein Benutzer), im Projektordner:
+
+```bash
+npm run passwort-neu -- jens                          # lokal
+docker compose exec web npm run passwort-neu -- jens  # in Docker
+```
+
+Das fragt das neue Passwort zweimal ab (die Eingabe bleibt unsichtbar) und hebt auch die Sperre nach
+5 Fehlversuchen auf. Einen „Passwort vergessen“-Link per E-Mail gibt es bewusst nicht.
 
 Port 3100, weil 3000 und 3010 auf diesem Rechner schon belegt sind.
 

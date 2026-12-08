@@ -30,6 +30,9 @@ export default buildConfig({
     meta: {
       titleSuffix: '– Zentrale Admin',
     },
+    components: {
+      afterLogin: ['/components/admin/LoginHint#LoginHint'],
+    },
   },
   i18n: {
     supportedLanguages: { de },

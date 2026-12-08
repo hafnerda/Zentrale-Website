@@ -1,0 +1,10 @@
+// Anmeldung ohne E-Mail: Payloads Link „Passwort vergessen?“ würde eine Mail versprechen, die nie
+// ankommt. Stattdessen steht unter dem Formular ein Hinweis (src/components/admin/LoginHint.tsx).
+.login__form a[href$='/forgot'] {
+  display: none;
+}
+
+.login-hint {
+  margin-top: var(--base);
+  color: var(--theme-elevation-650);
+}

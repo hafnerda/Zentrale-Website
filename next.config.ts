@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Payloads „Passwort vergessen“ verschickt eine E-Mail – Benutzer haben keine (Anmeldung mit
+  // Benutzername). Statt in einer Sackgasse landet man wieder bei der Anmeldung; dort steht der Hinweis.
+  redirects: async () => [
+    { source: '/admin/forgot', destination: '/admin/login', permanent: false },
+  ],
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

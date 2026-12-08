@@ -2,6 +2,7 @@
 // Läuft serverseitig: Die Anmeldung erzeugt ein Token, das im Browser-Nachbau (jsdom) nicht klappt.
 import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
+import { setzePasswort } from '@/lib/passwort'
 
 import { beforeAll, describe, expect, it } from 'vitest'
 
@@ -32,5 +33,59 @@ describe('Benutzer', () => {
     })
     expect(result.user?.username).toBe('wirtin')
     expect(result.token).toBeTruthy()
+  })
+
+  describe('Notfall-Befehl „passwort-neu“', () => {
+    it('setzt ein neues Passwort, das alte gilt danach nicht mehr', async () => {
+      await payload.create({
+        collection: 'users',
+        data: { username: 'notfall', password: 'altes-passwort-1' },
+      })
+
+      expect(await setzePasswort(payload, 'Notfall', 'neues-passwort-2')).toBe('gesetzt')
+
+      const result = await payload.login({
+        collection: 'users',
+        data: { username: 'notfall', password: 'neues-passwort-2' },
+      })
+      expect(result.token).toBeTruthy()
+      await expect(
+        payload.login({
+          collection: 'users',
+          data: { username: 'notfall', password: 'altes-passwort-1' },
+        }),
+      ).rejects.toThrow()
+    })
+
+    it('hebt die Sperre nach zu vielen Fehlversuchen sofort auf', async () => {
+      await payload.create({
+        collection: 'users',
+        data: { username: 'gesperrt', password: 'richtig-123' },
+      })
+      // Payload sperrt nach 5 Fehlversuchen für 10 Minuten
+      for (let i = 0; i < 5; i++) {
+        await payload
+          .login({ collection: 'users', data: { username: 'gesperrt', password: 'falsch' } })
+          .catch(() => {})
+      }
+      await expect(
+        payload.login({
+          collection: 'users',
+          data: { username: 'gesperrt', password: 'richtig-123' },
+        }),
+      ).rejects.toThrow()
+
+      await setzePasswort(payload, 'gesperrt', 'neues-passwort-3')
+
+      const result = await payload.login({
+        collection: 'users',
+        data: { username: 'gesperrt', password: 'neues-passwort-3' },
+      })
+      expect(result.token).toBeTruthy()
+    })
+
+    it('meldet unbekannte Benutzernamen', async () => {
+      expect(await setzePasswort(payload, 'gibt-es-nicht', 'egal-123')).toBe('nicht-gefunden')
+    })
   })
 })

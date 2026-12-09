@@ -9,7 +9,13 @@ export const SHOW_AFTER_KICKOFF_HOURS = 3
 /** So lange gilt ein Spiel als „läuft gerade“ (Fußball inkl. Pause und Nachspielzeit) */
 export const LIVE_HOURS = 2
 
-type WithKickoff = { kickoff: string }
+/** So viele Tage im Voraus zeigt /spiele alle Spiele (heute + 14 Tage) */
+export const SCHEDULE_PAGE_DAYS = 14
+
+/** Mindestens so viele Spiele zeigt /spiele – auch in der Winter- oder Länderspielpause */
+export const SCHEDULE_PAGE_MIN_GAMES = 3
+
+type WithKickoff = { kickoff: string; highlight?: boolean | null }
 
 export type GameDay<T> = {
   dateKey: string
@@ -24,13 +30,34 @@ export function earliestVisibleKickoff(now: Date): Date {
   return new Date(now.getTime() - SHOW_AFTER_KICKOFF_HOURS * HOUR)
 }
 
-/** Spiele, die noch anstehen oder höchstens knapp 3 Stunden laufen, früheste zuerst */
+/**
+ * Spiele, die noch anstehen oder höchstens knapp 3 Stunden laufen, früheste zuerst.
+ * Bei gleichem Anstoß kommen Topspiele (VfB) zuerst – sonst rutschen sie z.B. samstags um 15:30
+ * auf der Startseite aus den „Nächsten Spielen“.
+ */
 export function upcomingGames<T extends WithKickoff>(games: T[], now: Date, limit?: number): T[] {
   const earliest = earliestVisibleKickoff(now).getTime()
   const upcoming = games
     .filter((game) => Date.parse(game.kickoff) > earliest)
-    .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff))
+    .sort(
+      (a, b) =>
+        Date.parse(a.kickoff) - Date.parse(b.kickoff) ||
+        Number(Boolean(b.highlight)) - Number(Boolean(a.highlight)),
+    )
   return limit === undefined ? upcoming : upcoming.slice(0, limit)
+}
+
+/**
+ * Was /spiele zeigt (Spiele bereits sortiert, z.B. aus `upcomingGames`): alles bis 14 Tage voraus,
+ * mindestens aber die nächsten 3 Spiele – und deren letzten Tag vollständig. So steht in der
+ * Winterpause der erste Spieltag danach da statt einer leeren Seite.
+ */
+export function gamesForSchedulePage<T extends WithKickoff>(games: T[], now: Date): T[] {
+  const dayOf = (game: T) => toBerlinParts(new Date(game.kickoff)).dateKey
+  let lastDay = addDays(toBerlinParts(now).dateKey, SCHEDULE_PAGE_DAYS)
+  const minimum = games[SCHEDULE_PAGE_MIN_GAMES - 1] ?? games.at(-1)
+  if (minimum && dayOf(minimum) > lastDay) lastDay = dayOf(minimum)
+  return games.filter((game) => dayOf(game) <= lastDay)
 }
 
 function relativeDay(dateKey: string, now: Date): 'Heute' | 'Morgen' | null {

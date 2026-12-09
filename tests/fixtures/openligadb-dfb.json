@@ -1,0 +1,138 @@
+[
+ {
+  "matchID": 88750,
+  "matchDateTimeUTC": "2026-12-01T17:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  },
+  "team2": {
+   "teamId": 177,
+   "teamName": "Dynamo Dresden"
+  }
+ },
+ {
+  "matchID": 88755,
+  "matchDateTimeUTC": "2026-12-01T17:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 104,
+   "teamName": "Holstein Kiel"
+  },
+  "team2": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  }
+ },
+ {
+  "matchID": 88752,
+  "matchDateTimeUTC": "2026-12-01T19:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 54,
+   "teamName": "Hertha BSC"
+  }
+ },
+ {
+  "matchID": 88753,
+  "matchDateTimeUTC": "2026-12-01T19:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  },
+  "team2": {
+   "teamId": 118,
+   "teamName": "SV Darmstadt 98"
+  }
+ },
+ {
+  "matchID": 88751,
+  "matchDateTimeUTC": "2026-12-02T17:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  },
+  "team2": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  }
+ },
+ {
+  "matchID": 88754,
+  "matchDateTimeUTC": "2026-12-02T17:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 76,
+   "teamName": "1. FC Kaiserslautern"
+  },
+  "team2": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  }
+ },
+ {
+  "matchID": 88749,
+  "matchDateTimeUTC": "2026-12-02T19:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  },
+  "team2": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  }
+ },
+ {
+  "matchID": 88756,
+  "matchDateTimeUTC": "2026-12-02T19:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "Achtelfinale",
+   "groupOrderID": 3
+  },
+  "team1": {
+   "teamId": 129,
+   "teamName": "VfL Bochum"
+  },
+  "team2": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  }
+ }
+]

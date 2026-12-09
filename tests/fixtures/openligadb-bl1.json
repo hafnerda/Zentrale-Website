@@ -1,0 +1,767 @@
+[
+ {
+  "matchID": 83156,
+  "matchDateTimeUTC": "2026-08-28T18:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  }
+ },
+ {
+  "matchID": 83158,
+  "matchDateTimeUTC": "2026-08-29T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  },
+  "team2": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  }
+ },
+ {
+  "matchID": 83161,
+  "matchDateTimeUTC": "2026-08-29T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 81,
+   "teamName": "1. FSV Mainz 05"
+  },
+  "team2": {
+   "teamId": 31,
+   "teamName": "SC Paderborn 07"
+  }
+ },
+ {
+  "matchID": 83162,
+  "matchDateTimeUTC": "2026-08-29T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 80,
+   "teamName": "1. FC Union Berlin"
+  },
+  "team2": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  }
+ },
+ {
+  "matchID": 83163,
+  "matchDateTimeUTC": "2026-08-29T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  },
+  "team2": {
+   "teamId": 175,
+   "teamName": "TSG Hoffenheim"
+  }
+ },
+ {
+  "matchID": 83164,
+  "matchDateTimeUTC": "2026-08-29T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 198,
+   "teamName": "SV 07 Elversberg"
+  },
+  "team2": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  }
+ },
+ {
+  "matchID": 83157,
+  "matchDateTimeUTC": "2026-08-29T16:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  },
+  "team2": {
+   "teamId": 100,
+   "teamName": "Hamburger SV"
+  }
+ },
+ {
+  "matchID": 83159,
+  "matchDateTimeUTC": "2026-08-30T13:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  },
+  "team2": {
+   "teamId": 134,
+   "teamName": "SV Werder Bremen"
+  }
+ },
+ {
+  "matchID": 83160,
+  "matchDateTimeUTC": "2026-08-30T15:30:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "1. Spieltag",
+   "groupOrderID": 1
+  },
+  "team1": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  },
+  "team2": {
+   "teamId": 9,
+   "teamName": "FC Schalke 04"
+  }
+ },
+ {
+  "matchID": 83269,
+  "matchDateTimeUTC": "2026-12-11T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 100,
+   "teamName": "Hamburger SV"
+  },
+  "team2": {
+   "teamId": 9,
+   "teamName": "FC Schalke 04"
+  }
+ },
+ {
+  "matchID": 83264,
+  "matchDateTimeUTC": "2026-12-12T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  },
+  "team2": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  }
+ },
+ {
+  "matchID": 83265,
+  "matchDateTimeUTC": "2026-12-12T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  },
+  "team2": {
+   "teamId": 80,
+   "teamName": "1. FC Union Berlin"
+  }
+ },
+ {
+  "matchID": 83270,
+  "matchDateTimeUTC": "2026-12-12T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  },
+  "team2": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  }
+ },
+ {
+  "matchID": 83272,
+  "matchDateTimeUTC": "2026-12-12T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 31,
+   "teamName": "SC Paderborn 07"
+  },
+  "team2": {
+   "teamId": 198,
+   "teamName": "SV 07 Elversberg"
+  }
+ },
+ {
+  "matchID": 83268,
+  "matchDateTimeUTC": "2026-12-12T17:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  },
+  "team2": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  }
+ },
+ {
+  "matchID": 83267,
+  "matchDateTimeUTC": "2026-12-13T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 81,
+   "teamName": "1. FSV Mainz 05"
+  },
+  "team2": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  }
+ },
+ {
+  "matchID": 83266,
+  "matchDateTimeUTC": "2026-12-13T16:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 175,
+   "teamName": "TSG Hoffenheim"
+  },
+  "team2": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  }
+ },
+ {
+  "matchID": 83271,
+  "matchDateTimeUTC": "2026-12-13T18:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "13. Spieltag",
+   "groupOrderID": 13
+  },
+  "team1": {
+   "teamId": 134,
+   "teamName": "SV Werder Bremen"
+  },
+  "team2": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  }
+ },
+ {
+  "matchID": 83292,
+  "matchDateTimeUTC": "2027-01-12T17:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  },
+  "team2": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  }
+ },
+ {
+  "matchID": 83294,
+  "matchDateTimeUTC": "2027-01-12T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  },
+  "team2": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  }
+ },
+ {
+  "matchID": 83295,
+  "matchDateTimeUTC": "2027-01-12T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 81,
+   "teamName": "1. FSV Mainz 05"
+  },
+  "team2": {
+   "teamId": 175,
+   "teamName": "TSG Hoffenheim"
+  }
+ },
+ {
+  "matchID": 83297,
+  "matchDateTimeUTC": "2027-01-12T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  },
+  "team2": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  }
+ },
+ {
+  "matchID": 83299,
+  "matchDateTimeUTC": "2027-01-13T17:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 198,
+   "teamName": "SV 07 Elversberg"
+  },
+  "team2": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  }
+ },
+ {
+  "matchID": 83291,
+  "matchDateTimeUTC": "2027-01-13T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  }
+ },
+ {
+  "matchID": 83293,
+  "matchDateTimeUTC": "2027-01-13T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  },
+  "team2": {
+   "teamId": 100,
+   "teamName": "Hamburger SV"
+  }
+ },
+ {
+  "matchID": 83296,
+  "matchDateTimeUTC": "2027-01-13T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 80,
+   "teamName": "1. FC Union Berlin"
+  },
+  "team2": {
+   "teamId": 31,
+   "teamName": "SC Paderborn 07"
+  }
+ },
+ {
+  "matchID": 83298,
+  "matchDateTimeUTC": "2027-01-13T19:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "16. Spieltag",
+   "groupOrderID": 16
+  },
+  "team1": {
+   "teamId": 9,
+   "teamName": "FC Schalke 04"
+  },
+  "team2": {
+   "teamId": 134,
+   "teamName": "SV Werder Bremen"
+  }
+ },
+ {
+  "matchID": 83318,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 9,
+   "teamName": "FC Schalke 04"
+  }
+ },
+ {
+  "matchID": 83319,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  },
+  "team2": {
+   "teamId": 175,
+   "teamName": "TSG Hoffenheim"
+  }
+ },
+ {
+  "matchID": 83320,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  },
+  "team2": {
+   "teamId": 134,
+   "teamName": "SV Werder Bremen"
+  }
+ },
+ {
+  "matchID": 83321,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  },
+  "team2": {
+   "teamId": 31,
+   "teamName": "SC Paderborn 07"
+  }
+ },
+ {
+  "matchID": 83322,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  },
+  "team2": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  }
+ },
+ {
+  "matchID": 83323,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 81,
+   "teamName": "1. FSV Mainz 05"
+  },
+  "team2": {
+   "teamId": 100,
+   "teamName": "Hamburger SV"
+  }
+ },
+ {
+  "matchID": 83324,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 80,
+   "teamName": "1. FC Union Berlin"
+  },
+  "team2": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  }
+ },
+ {
+  "matchID": 83325,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  },
+  "team2": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  }
+ },
+ {
+  "matchID": 83326,
+  "matchDateTimeUTC": "2027-01-30T14:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "19. Spieltag",
+   "groupOrderID": 19
+  },
+  "team1": {
+   "teamId": 198,
+   "teamName": "SV 07 Elversberg"
+  },
+  "team2": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  }
+ },
+ {
+  "matchID": 83453,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 91,
+   "teamName": "Eintracht Frankfurt"
+  }
+ },
+ {
+  "matchID": 83454,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  },
+  "team2": {
+   "teamId": 175,
+   "teamName": "TSG Hoffenheim"
+  }
+ },
+ {
+  "matchID": 83455,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 112,
+   "teamName": "SC Freiburg"
+  },
+  "team2": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  }
+ },
+ {
+  "matchID": 83456,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 95,
+   "teamName": "FC Augsburg"
+  },
+  "team2": {
+   "teamId": 100,
+   "teamName": "Hamburger SV"
+  }
+ },
+ {
+  "matchID": 83457,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 81,
+   "teamName": "1. FSV Mainz 05"
+  },
+  "team2": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  }
+ },
+ {
+  "matchID": 83458,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 80,
+   "teamName": "1. FC Union Berlin"
+  },
+  "team2": {
+   "teamId": 87,
+   "teamName": "Borussia Mönchengladbach"
+  }
+ },
+ {
+  "matchID": 83459,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 65,
+   "teamName": "1. FC Köln"
+  },
+  "team2": {
+   "teamId": 31,
+   "teamName": "SC Paderborn 07"
+  }
+ },
+ {
+  "matchID": 83460,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 9,
+   "teamName": "FC Schalke 04"
+  },
+  "team2": {
+   "teamId": 6,
+   "teamName": "Bayer 04 Leverkusen"
+  }
+ },
+ {
+  "matchID": 83461,
+  "matchDateTimeUTC": "2027-05-22T13:30:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "34. Spieltag",
+   "groupOrderID": 34
+  },
+  "team1": {
+   "teamId": 198,
+   "teamName": "SV 07 Elversberg"
+  },
+  "team2": {
+   "teamId": 134,
+   "teamName": "SV Werder Bremen"
+  }
+ }
+]

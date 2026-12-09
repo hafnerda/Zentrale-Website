@@ -19,6 +19,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "passwort-neu": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/passwort-neu.ts",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
+    "spielplan": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/spielplan.ts",
     "seed:update": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/update.ts"
   },
   "dependencies": {

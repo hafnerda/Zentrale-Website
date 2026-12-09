@@ -2,6 +2,7 @@ import * as migration_20261203_073222_initial from './20261203_073222_initial';
 import * as migration_20261203_075409_gallery from './20261203_075409_gallery';
 import * as migration_20261203_081734_benutzername from './20261203_081734_benutzername';
 import * as migration_20261206_201128_karte_zusatzstoffe_oeffnungshinweis from './20261206_201128_karte_zusatzstoffe_oeffnungshinweis';
+import * as migration_20261209_191927_spielplan from './20261209_191927_spielplan';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261206_201128_karte_zusatzstoffe_oeffnungshinweis.up,
     down: migration_20261206_201128_karte_zusatzstoffe_oeffnungshinweis.down,
-    name: '20261206_201128_karte_zusatzstoffe_oeffnungshinweis'
+    name: '20261206_201128_karte_zusatzstoffe_oeffnungshinweis',
+  },
+  {
+    up: migration_20261209_191927_spielplan.up,
+    down: migration_20261209_191927_spielplan.down,
+    name: '20261209_191927_spielplan'
   },
 ];

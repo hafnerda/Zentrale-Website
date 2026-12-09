@@ -33,7 +33,7 @@ man Beiträge erstellt und fast alle Inhalte der Website selbst ändert, ohne Co
 ## Nicht-Ziele (jetzt)
 
 - Livegang, Hosting, Domain, HTTPS
-- Reservierungsformular / Mailversand, automatischer Spielplan-Import, Facebook-/Instagram-Feed
+- Reservierungsformular / Mailversand, Facebook-/Instagram-Feed
 
 ## Fehlschlag wäre
 
@@ -97,7 +97,8 @@ keine Node-Anwendung betreiben, kann aber für Domain und E-Mail bleiben.
 - **Karte:** Name, Beschreibung, Kategorie, Preise je Größe (z.B. 0,3 l / 0,5 l), vegetarisch, sichtbar,
   Reihenfolge
 - **News:** Titel, Datum, Titelbild, Text, Entwurf/veröffentlicht, **anzeigen bis** (optional)
-- **Spiele:** Anstoß (Datum + Uhrzeit), Heim, Gast, Wettbewerb, Sender, Hinweis, Topspiel ja/nein
+- **Spiele:** Anstoß (Datum + Uhrzeit), Heim, Gast, Wettbewerb, Sender, Hinweis, Topspiel ja/nein,
+  „Nicht auf der Website zeigen“, Herkunft (von Hand / automatisch aus dem Spielplan)
 - **Galerie:** Bild, Bildunterschrift, Reihenfolge
 - **Seiten:** Titel, Slug, Text (Impressum, Datenschutz, bei Bedarf weitere)
 
@@ -107,7 +108,8 @@ keine Node-Anwendung betreiben, kann aber für Domain und E-Mail bleiben.
   Sondertage), nächste 3 Spiele, aktuelle News, Öffnungszeiten, Anfahrt.
   Blöcke ohne Inhalt (keine Spiele, keine aktuellen News) werden ausgeblendet.
 - Kommende Sondertage (nächste 14 Tage) erscheinen auf Start, `/kontakt` und im Footer
-- `/spiele`: kommende Spiele nach Tagen gruppiert; vergangene fallen automatisch raus.
+- `/spiele`: kommende Spiele nach Tagen gruppiert (nächste 14 Tage, mindestens die nächsten 3 Spiele);
+  vergangene fallen automatisch raus.
   Ohne eingetragene Spiele: Text „Sport bei uns“ + Hinweis auf Facebook statt leerer Liste.
 - `/karte`: Speisen + Getränke nach Kategorien
 - `/news`, `/news/[slug]`: nur veröffentlichte News, deren „anzeigen bis“ nicht abgelaufen ist
@@ -153,7 +155,7 @@ keine Node-Anwendung betreiben, kann aber für Domain und E-Mail bleiben.
 ### Platzhalter (im Admin klar als „PLATZHALTER“ markiert)
 
 - Getränkekarte (Beispiel-Bier, -Softdrinks)
-- 3 Beispielspiele in der Zukunft
+- ~~3 Beispielspiele~~ entfallen seit dem automatischen Spielplan
 - Galeriebilder: selbst erzeugt und schlicht (Farbflächen mit Logo/Text), keine Fotos aus dem Netz
 - Begrüßungstext
 - E-Mail: leer lassen (golocal nennt email@zentrale-rt.com, unbestätigt)
@@ -328,6 +330,28 @@ richtigen Zeit.
 > (altes Passwort 401, neues 200), im simulierten Terminal bleibt die Eingabe unsichtbar; im
 > Docker-Container lauffähig; Lint, TypeScript, `npm run build` ok.
 
+### Spielplan automatisch ✅
+
+> 09.12.2026: Bundesliga, DFB-Pokal und Champions League kommen von selbst in die Liste „Spiele“ –
+> aus OpenLigaDB (kostenlos, ohne Konto), alle 6 Stunden über Payloads Zeitplan, in Docker zusätzlich
+> beim Start, von Hand mit `npm run spielplan`. Übernommen wird ein Spiel, sobald seine Anstoßzeit
+> feststeht (Platzhalter-Spieltage, an denen alle gleichzeitig beginnen, werden übersprungen; Stand
+> heute bis 24.01. Bundesliga, Champions League bis 27.01.). Sender nach den Rechten bis 2028/29:
+> Bundesliga Fr/Sa/unter der Woche Sky, sonntags DAZN, Pokal Sky, Champions League DAZN.
+> Admin: Anstoß, Teams und Wettbewerb automatischer Spiele gesperrt; Sender (z.B. „Prime Video“),
+> Hinweis, Topspiel und „Nicht auf der Website zeigen“ bleiben frei und werden vom Abgleich nie
+> überschrieben. VfB-Spiele sind Topspiel und stehen bei gleicher Anstoßzeit oben. Startseite: immer
+> die nächsten 3 Spiele; `/spiele`: 14 Tage, in Pausen mindestens der erste Spieltag danach.
+> Beispielspiele aus den Startdaten entfallen.
+> Geprüft: 165 Tests (neu: Regeln mit gekürzten echten OpenLigaDB-Daten, Abgleich mit Testdatenbank,
+> Sperre im Admin, Anzeige in der Winterpause), 20 Browser-Tests gegen `npm run dev` und Docker;
+> Migrationen auf leerer Datenbank und in Docker; echter Abgleich zweimal (zweiter Lauf „nichts
+> geändert“); im Browser Startseite, `/spiele` am Handy und gesperrte Felder im Admin; Lint,
+> TypeScript, `npm run build` ok.
+>
+> Offen: Der Bierdeckel rechnet samstags und sonntags mit Öffnung um 17:00, laut Hinweis öffnet die
+> Zentrale an Bundesliga-Tagen schon um 15:00 – ließe sich aus dem Spielplan ableiten.
+
 ---
 
 ## Überprüfung
@@ -381,6 +405,10 @@ Testfälle Öffnungsstatus:
   vorbei“ erreichbar, damit geteilte Links nicht ins Leere führen
 - Seed zweimal ausführen löscht nichts (vorhandene Einträge bleiben)
 - Seiten-Slugs, die mit festen Seiten kollidieren (spiele, karte, news, galerie, kontakt, admin), sind gesperrt
+- Spielplan: alle Spiele von Bundesliga, DFB-Pokal und Champions League (von dir gewählt); VfB-Spiele als
+  Topspiel; Abgleich alle 6 Stunden; ein Spiel erscheint, sobald seine Anstoßzeit feststeht
+- `/spiele` zeigt 14 Tage im Voraus, mindestens aber die nächsten 3 Spiele mit ihrem ganzen Tag
+- Automatische Spiele: Anstoß, Teams, Wettbewerb gesperrt; Sender bleibt änderbar (Prime Video)
 
 ## Risiken
 
@@ -393,4 +421,4 @@ Testfälle Öffnungsstatus:
 - Hosting wählen (kleiner Server, ca. 5–10 €/Monat), Domain umstellen, HTTPS
 - Impressum + Datenschutz mit echten Betreiberdaten
 - Backups von Datenbank + Bildern
-- Echte Fotos, Getränkekarte, Spiele eintragen
+- Echte Fotos, Getränkekarte eintragen

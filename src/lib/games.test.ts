@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   berlinDateTime,
   earliestVisibleKickoff,
+  gamesForSchedulePage,
   gameTitle,
   groupGamesByDay,
   isLive,
@@ -43,6 +44,60 @@ describe('upcomingGames', () => {
       game(4, '2026-12-09T21:00:00'),
     ]
     expect(upcomingGames(games, at('2026-12-03T12:00:00'), 3).map((g) => g.id)).toEqual([1, 2, 3])
+  })
+
+  it('stellt bei gleichem Anstoß Topspiele (VfB) nach vorn', () => {
+    const games = [
+      game(1, '2026-12-05T15:30:00'),
+      { ...game(2, '2026-12-05T15:30:00'), highlight: true },
+      game(3, '2026-12-05T15:00:00'),
+    ]
+    expect(upcomingGames(games, at('2026-12-03T12:00:00')).map((g) => g.id)).toEqual([3, 2, 1])
+  })
+})
+
+describe('gamesForSchedulePage', () => {
+  it('zeigt alle Spiele der nächsten 14 Tage, heute mitgezählt', () => {
+    const games = [
+      game(1, '2026-12-12T15:30:00'),
+      game(2, '2026-12-20T15:30:00'),
+      game(3, '2026-12-23T21:00:00'), // Tag 14
+      game(4, '2026-12-24T15:30:00'), // Tag 15
+    ]
+    expect(gamesForSchedulePage(games, at('2026-12-09T12:00:00')).map((g) => g.id)).toEqual([
+      1, 2, 3,
+    ])
+  })
+
+  it('zeigt in langen Pausen trotzdem die nächsten 3 Spiele – mit ihrem ganzen Tag', () => {
+    // Winterpause: am 22.12. liegt das nächste Spiel 17 Tage entfernt
+    const games = [
+      game(1, '2027-01-08T20:30:00'),
+      game(2, '2027-01-09T15:30:00'),
+      game(3, '2027-01-09T15:30:00'),
+      game(4, '2027-01-09T18:30:00'),
+      game(5, '2027-01-10T15:30:00'),
+    ]
+    expect(gamesForSchedulePage(games, at('2026-12-22T12:00:00')).map((g) => g.id)).toEqual([
+      1, 2, 3, 4,
+    ])
+  })
+
+  it('rechnet den Tag nach deutscher Zeit: 00:30 Uhr gehört zum nächsten Tag', () => {
+    const games = [
+      game(1, '2027-01-08T20:30:00'),
+      game(2, '2027-01-09T15:30:00'),
+      game(3, '2027-01-09T23:30:00'),
+      game(4, '2027-01-10T00:30:00'),
+    ]
+    expect(gamesForSchedulePage(games, at('2026-12-22T12:00:00')).map((g) => g.id)).toEqual([
+      1, 2, 3,
+    ])
+  })
+
+  it('zeigt alles, wenn es weniger als 3 Spiele gibt', () => {
+    const games = [game(1, '2027-02-01T20:30:00')]
+    expect(gamesForSchedulePage(games, at('2026-12-22T12:00:00')).map((g) => g.id)).toEqual([1])
   })
 })
 

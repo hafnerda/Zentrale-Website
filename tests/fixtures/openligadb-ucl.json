@@ -1,0 +1,308 @@
+[
+ {
+  "matchID": 87478,
+  "matchDateTimeUTC": "2026-12-08T17:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 382,
+   "teamName": "Villarreal CF"
+  },
+  "team2": {
+   "teamId": 8798,
+   "teamName": "Sabah"
+  }
+ },
+ {
+  "matchID": 87479,
+  "matchDateTimeUTC": "2026-12-08T17:45:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 1484,
+   "teamName": "Viking"
+  },
+  "team2": {
+   "teamId": 1770,
+   "teamName": "Feyenoord Rotterdam"
+  }
+ },
+ {
+  "matchID": 87480,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 356,
+   "teamName": "FC Barcelona"
+  },
+  "team2": {
+   "teamId": 4244,
+   "teamName": "Manchester City"
+  }
+ },
+ {
+  "matchID": 87481,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 438,
+   "teamName": "Aston Villa"
+  },
+  "team2": {
+   "teamId": 2281,
+   "teamName": "Paris St. Germain"
+  }
+ },
+ {
+  "matchID": 87482,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 40,
+   "teamName": "FC Bayern München"
+  },
+  "team2": {
+   "teamId": 4578,
+   "teamName": "Slavia Prag"
+  }
+ },
+ {
+  "matchID": 87483,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 2331,
+   "teamName": "SSC Napoli "
+  },
+  "team2": {
+   "teamId": 1210,
+   "teamName": "FC Brügge"
+  }
+ },
+ {
+  "matchID": 87484,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 378,
+   "teamName": "AS Rom"
+  },
+  "team2": {
+   "teamId": 1205,
+   "teamName": "Sporting CP"
+  }
+ },
+ {
+  "matchID": 87485,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 2556,
+   "teamName": "Manchester United FC"
+  },
+  "team2": {
+   "teamId": 1635,
+   "teamName": "RB Leipzig"
+  }
+ },
+ {
+  "matchID": 87486,
+  "matchDateTimeUTC": "2026-12-08T20:00:00Z",
+  "matchIsFinished": true,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 1217,
+   "teamName": "AEK Athen"
+  },
+  "team2": {
+   "teamId": 2554,
+   "teamName": "Galatasaray Istanbul"
+  }
+ },
+ {
+  "matchID": 87487,
+  "matchDateTimeUTC": "2026-12-09T17:45:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 1804,
+   "teamName": "Real Betis"
+  },
+  "team2": {
+   "teamId": 8787,
+   "teamName": "Como 1907"
+  }
+ },
+ {
+  "matchID": 87488,
+  "matchDateTimeUTC": "2026-12-09T17:45:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 5699,
+   "teamName": "Slovan Bratislava"
+  },
+  "team2": {
+   "teamId": 1186,
+   "teamName": "Shakhtar Donetsk"
+  }
+ },
+ {
+  "matchID": 87489,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 2617,
+   "teamName": "FC Arsenal"
+  },
+  "team2": {
+   "teamId": 1133,
+   "teamName": "Real Madrid"
+  }
+ },
+ {
+  "matchID": 87490,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 7,
+   "teamName": "Borussia Dortmund"
+  },
+  "team2": {
+   "teamId": 733,
+   "teamName": "Inter Mailand"
+  }
+ },
+ {
+  "matchID": 87491,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 376,
+   "teamName": "PSV Eindhoven"
+  },
+  "team2": {
+   "teamId": 4241,
+   "teamName": "Atletico Madrid"
+  }
+ },
+ {
+  "matchID": 87492,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 370,
+   "teamName": "FC Liverpool"
+  },
+  "team2": {
+   "teamId": 375,
+   "teamName": "FC Porto"
+  }
+ },
+ {
+  "matchID": 87493,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 5962,
+   "teamName": "RC Lens"
+  },
+  "team2": {
+   "teamId": 5707,
+   "teamName": "FK Bodö/Glimt"
+  }
+ },
+ {
+  "matchID": 87494,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 5139,
+   "teamName": "LASK"
+  },
+  "team2": {
+   "teamId": 366,
+   "teamName": "Fenerbahçe SK"
+  }
+ },
+ {
+  "matchID": 87495,
+  "matchDateTimeUTC": "2026-12-09T20:00:00Z",
+  "matchIsFinished": false,
+  "group": {
+   "groupName": "6.Spieltag",
+   "groupOrderID": 6
+  },
+  "team1": {
+   "teamId": 16,
+   "teamName": "VfB Stuttgart"
+  },
+  "team2": {
+   "teamId": 1204,
+   "teamName": "Lille OSC"
+  }
+ }
+]

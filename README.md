@@ -19,6 +19,7 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm test` | Führt die Tests aus (eigene Testdatenbank, die echten Daten bleiben unberührt) |
 | `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
+| `npm run spielplan` | Gleicht den Spielplan sofort ab, statt auf den nächsten automatischen Abgleich (alle 6 Stunden) zu warten, und zeigt, was neu, geändert oder gelöscht wurde |
 | `npm run passwort-neu -- <name>` | Notfall: setzt das Passwort eines Benutzers neu, wenn sich niemand mehr anmelden kann |
 | `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Karte, Galerie-Fotos, Logos …). Füllt nur, was leer ist – überschreibt nichts |
 | `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen und die E-Mail-Adresse ein (wenn noch keine da ist) und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
@@ -57,6 +58,31 @@ Startdaten liegen in `seed/assets/galerie/`, die Liste mit Bildbeschreibungen in
 
 Für Google gibt es automatisch `/sitemap.xml` und `/robots.txt`; der Admin-Bereich ist dort ausgenommen.
 
+## Spielplan
+
+Bundesliga, DFB-Pokal und Champions League kommen von selbst in die Liste „Spiele“, aus
+[OpenLigaDB](https://www.openligadb.de) (kostenlos, ohne Konto). Die Website gleicht alle 6 Stunden
+ab, Docker zusätzlich bei jedem Start. Formel 1, Darts, Länderspiele usw. tragt ihr weiter selbst ein.
+
+- **Wann ein Spiel erscheint:** sobald seine Anstoßzeit feststeht. Die Liga legt die Zeiten einige
+  Wochen vorher fest; bis dahin beginnen in den Daten alle Spiele eines Spieltags gleichzeitig
+  (Platzhalter), solche Spieltage werden übersprungen. Die Startseite zeigt immer die nächsten 3
+  Spiele, `/spiele` die nächsten 14 Tage (in langen Pausen mindestens den ersten Spieltag danach).
+- **Sender:** Bundesliga freitags, samstags und unter der Woche Sky, sonntags DAZN; DFB-Pokal Sky;
+  Champions League DAZN. Die Regel steht in `src/lib/spielplan.ts` und gilt für die Übertragungsrechte
+  bis zur Saison 2028/29 – danach prüfen.
+- **Prime Video:** Dienstags läuft ein Champions-League-Topspiel nur bei Prime Video. Das steht nicht
+  in den Daten: im Admin beim Spiel den Sender ändern, der Abgleich lässt ihn stehen.
+- **Ein Spiel nicht zeigen:** im Admin beim Spiel „Nicht auf der Website zeigen“ anhaken. Löschen
+  hilft bei automatischen Spielen nicht, der nächste Abgleich trägt sie wieder ein.
+- **Gesperrt:** Anstoß, Teams und Wettbewerb kommen aus dem Spielplan und lassen sich bei
+  automatischen Spielen nicht ändern. Verlegt die Liga ein Spiel, zieht der Abgleich nach. Hinweis,
+  Sender und Topspiel bleiben frei.
+- **VfB-Spiele** sind automatisch als Topspiel markiert (gold) und stehen bei gleicher Anstoßzeit oben.
+- **Fällt OpenLigaDB aus,** bleibt alles, wie es ist; der nächste Abgleich holt es nach.
+
+Sofort abgleichen: `npm run spielplan` (in Docker: `docker compose exec web npm run spielplan`).
+
 ## Testen im Live-Modus mit Docker
 
 So läuft die Seite wie später beim Hosting – mit eigener Datenbank, unabhängig von `npm run dev`.
@@ -64,7 +90,7 @@ Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da.
 
 | Befehl | Was passiert |
 | --- | --- |
-| `docker compose up --build -d` | Baut und startet die Seite auf http://localhost:3200 (Admin: /admin). Beim allerersten Start werden die Startdaten eingespielt |
+| `docker compose up --build -d` | Baut und startet die Seite auf http://localhost:3200 (Admin: /admin). Beim allerersten Start werden die Startdaten eingespielt, bei jedem Start wird der Spielplan abgeglichen |
 | `docker compose logs -f` | Zeigt, was im Container passiert (beenden mit Strg+C) |
 | `docker compose down` | Stoppt die Seite, Daten und Bilder bleiben |
 | `docker compose down -v` | Stoppt und löscht Daten und Bilder – nächster Start ist wie neu |
@@ -80,6 +106,7 @@ Im Log steht „Local: http://localhost:3000“ – das ist der Port *im* Contai
 | --- | --- |
 | `src/app/(frontend)/` | Die Seiten der Website (Start, Spiele, Karte, News, Galerie, Kontakt, Textseiten) |
 | `src/collections/`, `src/globals/` | Was im Admin-Panel bearbeitet werden kann |
+| `src/jobs/` | Aufgaben, die regelmäßig von selbst laufen (Spielplan-Abgleich alle 6 Stunden) |
 | `src/lib/` | Logik mit Tests, z.B. Öffnungsstatus über Mitternacht und Sondertage |
 | `src/components/` | Bausteine der Website, z.B. der Bierdeckel mit dem Öffnungsstatus |
 | `src/seed/`, `seed/assets/` | Startdaten und Bilder dafür |

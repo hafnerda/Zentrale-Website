@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { GameSchedule } from '@/components/GameList'
 import { telHref } from '@/lib/format'
-import { groupGamesByDay } from '@/lib/games'
+import { gamesForSchedulePage, groupGamesByDay } from '@/lib/games'
 import { getSiteData, getUpcomingGames } from '@/lib/site-data'
 
 export const metadata: Metadata = {
@@ -13,7 +13,12 @@ export const metadata: Metadata = {
 
 export default async function GamesPage() {
   const now = new Date()
-  const [{ settings, homepage }, games] = await Promise.all([getSiteData(), getUpcomingGames(now)])
+  const [{ settings, homepage }, upcoming] = await Promise.all([
+    getSiteData(),
+    getUpcomingGames(now),
+  ])
+  // Die nächsten 14 Tage, in langen Pausen mindestens der erste Spieltag danach
+  const games = gamesForSchedulePage(upcoming, now)
   const facebook = settings.social?.facebook
   const phone = settings.contact?.phone
 

@@ -8,7 +8,11 @@ import { earliestVisibleKickoff, upcomingGames } from './games'
 import { currentNews } from './news'
 import type { OpeningHours } from './opening-hours'
 
-export const getPayloadClient = cache(() => getPayload({ config }))
+/**
+ * `cron: true` startet beim ersten Seitenaufruf den Zeitplan für Hintergrundaufgaben
+ * (Spielplan-Abgleich). Ohne liefe er nur, nachdem jemand den Admin geöffnet hat.
+ */
+export const getPayloadClient = cache(() => getPayload({ config, cron: true }))
 
 /** Adresse der Website, z.B. für Teilen-Vorschau und Google-Daten */
 export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100').replace(
@@ -79,8 +83,9 @@ export const getMenu = cache(async () => {
 })
 
 /**
- * Kommende Spiele (und solche, die höchstens knapp 3 Stunden laufen).
- * Die Datenbank filtert grob vor, die getestete Funktion entscheidet.
+ * Kommende Spiele (und solche, die höchstens knapp 3 Stunden laufen), ohne die im Admin auf
+ * „Nicht auf der Website zeigen“ gestellten. Die Datenbank filtert grob vor, die getestete
+ * Funktion entscheidet.
  */
 export const getUpcomingGames = cache(async (now: Date, limit?: number) => {
   await connection()
@@ -91,7 +96,11 @@ export const getUpcomingGames = cache(async (now: Date, limit?: number) => {
     sort: 'kickoff',
     limit: 200,
   })
-  return upcomingGames(docs, now, limit)
+  return upcomingGames(
+    docs.filter((game) => !game.hidden),
+    now,
+    limit,
+  )
 })
 
 /** Veröffentlichte, nicht abgelaufene News, neueste zuerst */

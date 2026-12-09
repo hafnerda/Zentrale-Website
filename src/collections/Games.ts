@@ -1,7 +1,14 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldAccess } from 'payload'
 
 import { gameTitle } from '@/lib/games'
 import { TIME_ZONE } from '@/lib/opening-hours'
+
+/**
+ * Automatisch eingetragene Spiele: Anstoß, Teams und Wettbewerb kommen aus dem Spielplan und sind im
+ * Admin gesperrt – der nächste Abgleich würde Änderungen sonst überschreiben. Der Abgleich selbst
+ * schreibt mit `overrideAccess` und darf das.
+ */
+const onlyManual: FieldAccess = ({ doc }) => !doc?.source || doc.source === 'manual'
 
 export const Games: CollectionConfig = {
   slug: 'games',
@@ -9,9 +16,9 @@ export const Games: CollectionConfig = {
   admin: {
     group: 'Aktuelles',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'kickoff', 'competition', 'channel'],
+    defaultColumns: ['title', 'kickoff', 'competition', 'channel', 'hidden'],
     description:
-      'Spiele, die ihr zeigt. Sie stehen auf der Website bis 3 Stunden nach Anstoß und verschwinden dann von selbst.',
+      'Bundesliga, DFB-Pokal und Champions League kommen von selbst, sobald die Anstoßzeit feststeht (Abgleich alle 6 Stunden). Anderes – Formel 1, Darts, Länderspiele – hier selbst eintragen. Spiele stehen auf der Website bis 3 Stunden nach Anstoß und verschwinden dann von selbst.',
   },
   defaultSort: '-kickoff',
   access: { read: () => true },
@@ -22,6 +29,7 @@ export const Games: CollectionConfig = {
       type: 'date',
       required: true,
       index: true,
+      access: { update: onlyManual },
       // Immer deutsche Zeit, auch wenn der Admin auf einem Gerät mit anderer Zeitzone geöffnet wird.
       // Das Feld „Zeitzone: Deutschland“ erscheint ausgegraut unter dem Anstoß.
       timezone: {
@@ -47,6 +55,7 @@ export const Games: CollectionConfig = {
           label: 'Heim',
           type: 'text',
           required: true,
+          access: { update: onlyManual },
           admin: {
             width: '50%',
             placeholder: 'z.B. VfB Stuttgart',
@@ -57,6 +66,7 @@ export const Games: CollectionConfig = {
           name: 'away',
           label: 'Gast',
           type: 'text',
+          access: { update: onlyManual },
           admin: { width: '50%', placeholder: 'z.B. SC Freiburg' },
         },
       ],
@@ -68,13 +78,19 @@ export const Games: CollectionConfig = {
           name: 'competition',
           label: 'Wettbewerb',
           type: 'text',
+          access: { update: onlyManual },
           admin: { width: '50%', placeholder: 'z.B. Bundesliga' },
         },
         {
           name: 'channel',
           label: 'Sender',
           type: 'text',
-          admin: { width: '50%', placeholder: 'z.B. Sky' },
+          admin: {
+            width: '50%',
+            placeholder: 'z.B. Sky',
+            description:
+              'Läuft ein Champions-League-Spiel bei Prime Video statt DAZN, hier ändern – der Abgleich lässt das stehen.',
+          },
         },
       ],
     },
@@ -89,7 +105,42 @@ export const Games: CollectionConfig = {
       label: 'Topspiel',
       type: 'checkbox',
       defaultValue: false,
-      admin: { description: 'Wird auf der Website hervorgehoben.' },
+      admin: {
+        description:
+          'Wird auf der Website hervorgehoben. VfB-Spiele bekommen das beim automatischen Eintragen von selbst.',
+      },
+    },
+    {
+      name: 'hidden',
+      label: 'Nicht auf der Website zeigen',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Für automatisch eingetragene Spiele, die ihr nicht zeigt. Löschen hilft da nicht – der nächste Abgleich trägt sie wieder ein.',
+      },
+    },
+    {
+      name: 'source',
+      label: 'Herkunft',
+      type: 'select',
+      defaultValue: 'manual',
+      index: true,
+      options: [
+        { label: 'Von Hand', value: 'manual' },
+        { label: 'Automatisch: Bundesliga', value: 'bl1' },
+        { label: 'Automatisch: DFB-Pokal', value: 'dfb' },
+        { label: 'Automatisch: Champions League', value: 'ucl' },
+      ],
+      admin: { position: 'sidebar', readOnly: true },
+    },
+    {
+      // Spiel-ID bei OpenLigaDB, damit der Abgleich jedes Spiel wiederfindet
+      name: 'externalId',
+      type: 'number',
+      unique: true,
+      admin: { hidden: true },
     },
     {
       // Für die Liste im Admin, wird beim Speichern aus Heim und Gast gebildet

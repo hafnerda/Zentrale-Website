@@ -10,8 +10,6 @@
 import { getPayload, type Payload } from 'payload'
 
 import config from '@payload-config'
-import { berlinDateTime } from '@/lib/games'
-import { addDays, toBerlinParts, weekdayOf, type WeekdayKey } from '@/lib/opening-hours'
 import {
   CONTACT_EMAIL,
   HOURS_NOTE,
@@ -30,13 +28,6 @@ import {
 } from './helpers'
 import { heading, paragraph, richText } from './lexical'
 
-/** Nächster Tag mit diesem Wochentag ab morgen (Berliner Kalender) */
-function nextWeekday(weekday: WeekdayKey): string {
-  let dateKey = addDays(toBerlinParts(new Date()).dateKey, 1)
-  while (weekdayOf(dateKey) !== weekday) dateKey = addDays(dateKey, 1)
-  return dateKey
-}
-
 async function ensureNews(
   payload: Payload,
   data: { title: string; slug: string; excerpt: string; image?: number },
@@ -54,46 +45,6 @@ async function ensureNews(
     data: { ...data, publishedAt: new Date().toISOString(), _status: 'published' },
   })
   log(`News angelegt: ${data.title}`)
-}
-
-/** Beispielspiele nur, solange noch gar keine Spiele eingetragen sind */
-async function ensureSampleGames(payload: Payload) {
-  const { totalDocs } = await payload.count({ collection: 'games' })
-  if (totalDocs > 0) return
-
-  const saturday = nextWeekday('saturday')
-  const tuesday = nextWeekday('tuesday')
-  const note = `${PLACEHOLDER} Beispielspiel, bitte im Admin löschen`
-  const games = [
-    {
-      kickoff: berlinDateTime(saturday, '15:30'),
-      home: 'Bundesliga-Konferenz',
-      competition: 'Bundesliga',
-      channel: 'Sky',
-    },
-    {
-      kickoff: berlinDateTime(saturday, '18:30'),
-      home: 'VfB Stuttgart',
-      away: 'FC Bayern München',
-      competition: 'Bundesliga',
-      channel: 'Sky',
-      highlight: true,
-    },
-    {
-      kickoff: berlinDateTime(tuesday, '21:00'),
-      home: 'Borussia Dortmund',
-      away: 'Real Madrid',
-      competition: 'Champions League',
-      channel: 'Prime Video',
-    },
-  ]
-  for (const game of games) {
-    await payload.create({
-      collection: 'games',
-      data: { ...game, kickoff: game.kickoff.toISOString(), kickoff_tz: 'Europe/Berlin', note },
-    })
-  }
-  log(`${games.length} Beispielspiele angelegt`)
 }
 
 /** Galerie: die Fotos der Zentrale, dahinter das Schnitzel-Foto – nur, solange sie leer ist */
@@ -201,8 +152,7 @@ async function seed() {
     image: schnitzel,
   })
 
-  // Spiele (Platzhalter – echte Spiele trägt die Zentrale selbst ein)
-  await ensureSampleGames(payload)
+  // Spiele kommen nicht aus den Startdaten, sondern vom Spielplan-Abgleich (npm run spielplan)
 
   // Galerie (Fotos aus dem Ordner fotos/, verkleinert)
   await ensureGallery(payload)

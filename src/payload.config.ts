@@ -17,6 +17,7 @@ import { Users } from './collections/Users'
 import { Homepage } from './globals/Homepage'
 import { OpeningHours } from './globals/OpeningHours'
 import { SiteSettings } from './globals/SiteSettings'
+import { SPIELPLAN_QUEUE, spielplanTask } from './jobs/spielplan'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -52,5 +53,12 @@ export default buildConfig({
     },
   }),
   sharp,
+  jobs: {
+    tasks: [spielplanTask],
+    // Prüft alle 10 Minuten, ob der Spielplan-Abgleich fällig ist (Zeitplan in src/jobs/spielplan.ts).
+    // Läuft nur in einem dauerhaft laufenden Server (npm run dev, Docker, Node-Hosting) – und erst,
+    // wenn Payload mit `cron: true` startet (siehe getPayloadClient in src/lib/site-data.ts).
+    autoRun: [{ cron: '*/10 * * * *', queue: SPIELPLAN_QUEUE }],
+  },
   plugins: [],
 })

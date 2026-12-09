@@ -15,7 +15,7 @@ import { bundesligaWeekendDays, type OpeningHours } from './opening-hours'
 export const getPayloadClient = cache(() => getPayload({ config, cron: true }))
 
 /** Adresse der Website, z.B. für Teilen-Vorschau und Google-Daten */
-export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3100').replace(
+export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3200').replace(
   /\/$/,
   '',
 )

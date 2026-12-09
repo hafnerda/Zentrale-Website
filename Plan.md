@@ -364,7 +364,7 @@ richtigen Zeit.
 
 ## Überprüfung
 
-- `npm run dev` → http://localhost:3100 (Website) und http://localhost:3100/admin
+- `npm run dev` → http://localhost:3200 (Website) und http://localhost:3200/admin
 - `docker compose up --build -d` → http://localhost:3200 (Live-Modus mit eigener Datenbank)
 - `npm run seed` → Snacks, Öffnungszeiten, Montagsessen-News sichtbar
 - `npm test` → alle Logik-Tests grün
@@ -398,6 +398,7 @@ Testfälle Öffnungsstatus:
 - Sondertage als eigene Einträge
 - Facebook-Material vorerst als Platzhalter
 - Anmeldung im Admin mit Benutzername und Passwort, keine E-Mail
+- Ein Port für alles: 3200 (Entwicklung und Docker, nicht gleichzeitig; seit 09.12.2026, vorher Entwicklung 3100)
 - Bauweise Payload CMS + Next.js
 
 ## Meine Entscheidungen (zum Gegenlesen)

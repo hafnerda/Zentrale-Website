@@ -15,9 +15,9 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 
 | Befehl | Was passiert |
 | --- | --- |
-| `npm run dev` | Startet die Seite lokal: Website auf http://localhost:3100, Admin auf http://localhost:3100/admin |
+| `npm run dev` | Startet die Seite lokal: Website auf http://localhost:3200, Admin auf http://localhost:3200/admin |
 | `npm test` | Führt die Tests aus (eigene Testdatenbank, die echten Daten bleiben unberührt) |
-| `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Gegen Docker: `E2E_BASE_URL=http://localhost:3200 npm run test:e2e` |
+| `npm run test:e2e` | Klickt die Website im Browser durch, als Computer und als Handy. Ändert keine Daten. Prüft, was gerade auf Port 3200 läuft (Entwicklung oder Docker); läuft nichts, startet es `npm run dev` |
 | `npm run build` | Baut die Seite wie für den Livebetrieb und zeigt dabei Fehler |
 | `npm run spielplan` | Gleicht den Spielplan sofort ab, statt auf den nächsten automatischen Abgleich (alle 6 Stunden) zu warten, und zeigt, was neu, geändert oder gelöscht wurde |
 | `npm run passwort-neu -- <name>` | Notfall: setzt das Passwort eines Benutzers neu, wenn sich niemand mehr anmelden kann |
@@ -27,7 +27,7 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm run generate:importmap` | Nötig, nachdem eigene Admin-Bausteine (z.B. unter `src/components/admin/`) dazukommen |
 | `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |
 
-Beim ersten Aufruf von http://localhost:3100/admin legst du den ersten Benutzer an – nur Benutzername
+Beim ersten Aufruf von http://localhost:3200/admin legst du den ersten Benutzer an – nur Benutzername
 und Passwort, keine E-Mail.
 
 **Passwort vergessen?** Ein anderer Benutzer setzt es im Admin unter Einstellungen → Benutzer →
@@ -41,7 +41,9 @@ docker compose exec web npm run passwort-neu -- jens  # in Docker
 Das fragt das neue Passwort zweimal ab (die Eingabe bleibt unsichtbar) und hebt auch die Sperre nach
 5 Fehlversuchen auf. Einen „Passwort vergessen“-Link per E-Mail gibt es bewusst nicht.
 
-Port 3100, weil 3000 und 3010 auf diesem Rechner schon belegt sind.
+Port 3200 für alles, weil 3000 und 3010 auf diesem Rechner schon belegt sind. `npm run dev` und Docker
+nutzen denselben Port und laufen deshalb nicht gleichzeitig: vor `npm run dev` erst `docker compose down`,
+vor `docker compose up` den Entwicklungsserver mit Strg+C beenden.
 
 Inhalte mit „[PLATZHALTER]“ sind erfunden und müssen vor dem Livegang ersetzt werden.
 
@@ -90,7 +92,8 @@ Sofort abgleichen: `npm run spielplan` (in Docker: `docker compose exec web npm 
 ## Testen im Live-Modus mit Docker
 
 So läuft die Seite wie später beim Hosting – mit eigener Datenbank, unabhängig von `npm run dev`.
-Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da.
+Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da, `npm run dev` ist beendet
+(gleicher Port 3200).
 
 | Befehl | Was passiert |
 | --- | --- |

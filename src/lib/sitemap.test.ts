@@ -34,9 +34,9 @@ describe('buildSitemap', () => {
   })
 
   it('verträgt eine Adresse mit Schrägstrich am Ende', () => {
-    const urls = buildSitemap({ siteUrl: 'http://localhost:3100/', pages: [], news: [] }).map(
+    const urls = buildSitemap({ siteUrl: 'http://localhost:3200/', pages: [], news: [] }).map(
       (entry) => entry.url,
     )
-    expect(urls[1]).toBe('http://localhost:3100/spiele')
+    expect(urls[1]).toBe('http://localhost:3200/spiele')
   })
 })

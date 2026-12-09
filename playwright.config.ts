@@ -3,11 +3,11 @@ import { defineConfig, devices } from '@playwright/test'
 /**
  * Klick-Tests im Browser: `npm run test:e2e`
  *
- * Die Tests lesen nur und ändern keine Daten. Standard: gegen `npm run dev` auf Port 3100
- * (wird gestartet, falls er nicht schon läuft). Gegen Docker:
- * `E2E_BASE_URL=http://localhost:3200 npm run test:e2e`
+ * Die Tests lesen nur und ändern keine Daten. Sie laufen gegen das, was gerade auf Port 3200 läuft
+ * (`npm run dev` oder Docker); läuft dort nichts, wird `npm run dev` gestartet.
+ * Andere Adresse: `E2E_BASE_URL=http://… npm run test:e2e`
  */
-const baseURL = process.env.E2E_BASE_URL || 'http://localhost:3100'
+const baseURL = process.env.E2E_BASE_URL || 'http://localhost:3200'
 
 export default defineConfig({
   testDir: './tests/e2e',

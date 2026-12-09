@@ -426,9 +426,73 @@ Testfälle Öffnungsstatus:
 - Payload-Installer verhält sich im Zwischenordner anders als erwartet → Projekt direkt in neuem Unterordner
   anlegen und Struktur danach anpassen
 
-## Später (vor Livegang, nicht Teil dieses Plans)
+## Checkliste vor dem Livegang
 
-- Hosting wählen (kleiner Server, ca. 5–10 €/Monat), Domain umstellen, HTTPS
-- Impressum + Datenschutz mit echten Betreiberdaten
-- Backups von Datenbank + Bildern
-- Echte Fotos, Getränkekarte eintragen
+Stand 09.12.2026. Erledigtes abhaken (`[x]`). In Klammern steht, wer es machen muss.
+
+### 1. Rechtliches (Pflicht)
+
+- [ ] **Impressum mit echten Daten:** Betreiber (Name bzw. Firma), Anschrift, Telefon, E-Mail, ggf.
+  USt-ID (§ 5 DDG). Steht noch als „[PLATZHALTER]“ drin. *(Wirt liefert die Daten)*
+- [ ] **Datenschutzerklärung:** Hoster, Server-Logs, Anmelde-Cookie im Admin, Links zu Facebook und
+  Google Maps; kein Tracking, kein Cookie-Banner nötig. Steht noch als Platzhalter drin. *(Entwurf kann
+  Claude schreiben, prüfen per Generator wie eRecht24 oder Anwalt)*
+- [ ] **Auftragsverarbeitungsvertrag (AVV)** mit dem Hoster abschließen (meist per Klick).
+- [ ] **Zusatzstoffe & Allergene** mit der echten Karte abgleichen – für falsche Angaben haftet der Wirt.
+  *(Wirt/Ellen)*
+- [ ] **Bildrechte der 22 Fotos:** Wer hat sie gemacht? Sind Personen erkennbar → Einverständnis.
+
+### 2. Inhalte prüfen *(Wirt/Ellen)*
+
+- [ ] Platzhaltertext auf `/spiele` ersetzen (Admin → Startseite → Sport-Text)
+- [ ] Fakten gegenlesen: Telefon 07121 1394604, E-Mail email@zentrale-rt.com, Öffnungszeiten, Hinweis,
+  Bundesliga-Wochenende ab 15:00
+- [ ] Karte: Preise und Namen gegen die aktuelle Canva-Karte
+- [ ] Begrüßungstext und News „Montags kocht Jens“ – stimmt das noch?
+- [ ] Instagram ist leer – gibt es einen Account? Facebook-Link richtig?
+- [ ] Die 3 alten Beispielspiele mit „[PLATZHALTER]“ im Admin löschen (auf der Website schon unsichtbar)
+
+### 3. Admin und Zugänge
+
+- [ ] **Mindestens zwei Benutzer** anlegen (z.B. Wirt + Vertretung). Mit nur einem hilft bei vergessenem
+  Passwort nur der Notfall-Befehl auf dem Server.
+- [ ] Starke Passwörter, je Person ein eigenes Konto
+- [ ] Kurze Einweisung: Spiel ausblenden, „Prime Video“ als Sender, Sondertage, News mit „anzeigen bis“
+
+### 4. Hosting und Domain *(Technik, Claude kann das vorbereiten)*
+
+- [ ] **Server wählen:** kleiner Server mit Docker, ca. 5–10 €/Monat (z.B. Hetzner, Netcup). Das
+  WordPress-Paket bei All-Inkl reicht nicht (Node nötig).
+- [ ] **Live-Adresse setzen:** `NEXT_PUBLIC_SERVER_URL=https://zentrale-rt.com` – sonst zeigen Sitemap,
+  Teilen-Vorschau und Google-Daten auf `localhost`
+- [ ] **Eigenes `PAYLOAD_SECRET`** für den Server (nicht das lokale)
+- [ ] **HTTPS:** Let's-Encrypt-Zertifikat, erneuert sich automatisch (z.B. über Caddy), kostenlos
+- [ ] **Domain umstellen:** nur den Eintrag für die Website auf den neuen Server. **E-Mail (MX-Einträge)
+  bei All-Inkl lassen**, sonst kommen keine Mails mehr an.
+- [ ] `www` auf ohne `www` umleiten (oder umgekehrt)
+- [ ] **Alte WordPress-Seite vorher sichern** und ihre Adressen auf die neuen Seiten umleiten, damit
+  Google-Links nicht ins Leere führen
+- [ ] **Welche Datenbank geht live?** Empfehlung: auf dem Server frisch anlegen (Migrationen +
+  Startdaten), echte Inhalte dann im Live-Admin pflegen. Die lokale `zentrale.db` ist nur zum Entwickeln.
+
+### 5. Laufender Betrieb *(Claude kann das einrichten)*
+
+- [ ] **Tägliche Sicherung** von Datenbank und Bildern, außerhalb des Servers – Zurückspielen einmal testen
+- [ ] **Erreichbarkeit überwachen** (kostenlose Dienste schicken eine Mail, wenn die Seite ausfällt)
+- [ ] **Updates** von Payload und Next etwa monatlich, Sicherheitsupdates sofort
+- [ ] Spielplan-Abgleich auf dem Server prüfen (Log nach dem Start)
+
+### 6. Google
+
+- [ ] Google Search Console: Domain bestätigen, Sitemap einreichen
+- [ ] Google-Unternehmensprofil: Link zur Website, Öffnungszeiten gleich wie auf der Website
+- [ ] Teilen-Vorschau testen (Link z.B. per WhatsApp verschicken)
+
+### 7. Letzter Test vor dem Umschalten
+
+- [ ] Auf echten Handys durchklicken (iPhone und Android)
+- [ ] Browser-Tests gegen den Live-Server: `E2E_BASE_URL=https://zentrale-rt.com npm run test:e2e`
+- [ ] Im Live-Admin anmelden, Spiel und News anlegen, Foto hochladen
+
+**Laufende Kosten:** Server ca. 5–10 €/Monat. Domain und E-Mail bleiben wie bisher bei All-Inkl.
+OpenLigaDB, Zertifikat und Search Console sind kostenlos.

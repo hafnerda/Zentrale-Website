@@ -348,9 +348,17 @@ richtigen Zeit.
 > Migrationen auf leerer Datenbank und in Docker; echter Abgleich zweimal (zweiter Lauf „nichts
 > geändert“); im Browser Startseite, `/spiele` am Handy und gesperrte Felder im Admin; Lint,
 > TypeScript, `npm run build` ok.
->
-> Offen: Der Bierdeckel rechnet samstags und sonntags mit Öffnung um 17:00, laut Hinweis öffnet die
-> Zentrale an Bundesliga-Tagen schon um 15:00 – ließe sich aus dem Spielplan ableiten.
+
+### Bierdeckel am Bundesliga-Wochenende ✅
+
+> 09.12.2026: Steht samstags oder sonntags ein Bundesligaspiel im Spielplan, zeigt der Bierdeckel ab
+> 15:00 „geöffnet“ (Anlass „Bundesliga“), geschlossen wird wie im Wochenplan. Die Uhrzeit ist im Admin
+> unter Öffnungszeiten änderbar („An Bundesliga-Wochenenden geöffnet ab“, leer = aus); eingetragene
+> Sondertage gehen vor; die Sondertag-Liste im Footer bleibt unberührt.
+> Geprüft: 177 Tests (neu: Sa/So mit und ohne Spiel, vor 15:00, Sondertag geht vor, Feld leer,
+> früherer Wochenplan bleibt, geschlossener Tag bleibt zu), mit echten Daten für 12./13.12. (geöffnet
+> ab 15:00) und 26./27.12. (Winterpause, ab 17:00), 20 Browser-Tests gegen `npm run dev` und Docker,
+> Migration auf leerer Datenbank und in Docker, `npm run build` ok.
 
 ---
 
@@ -409,6 +417,7 @@ Testfälle Öffnungsstatus:
   Topspiel; Abgleich alle 6 Stunden; ein Spiel erscheint, sobald seine Anstoßzeit feststeht
 - `/spiele` zeigt 14 Tage im Voraus, mindestens aber die nächsten 3 Spiele mit ihrem ganzen Tag
 - Automatische Spiele: Anstoß, Teams, Wettbewerb gesperrt; Sender bleibt änderbar (Prime Video)
+- Bundesliga-Wochenende: früher geöffnet nur samstags/sonntags, schließen wie im Wochenplan, Sondertage gehen vor
 
 ## Risiken
 

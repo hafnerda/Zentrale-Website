@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { getOpeningStatus, type OpeningHours } from './opening-hours'
+import {
+  bundesligaWeekendDays,
+  getOpeningStatus,
+  withBundesligaOpening,
+  type OpeningHours,
+} from './opening-hours'
 
 // Wochenplan der Zentrale (vom Nutzer bestätigt): Mo–Do 16–01, Fr/Sa 15–03, So 15–01
 const weekly: OpeningHours['weekly'] = {
@@ -156,5 +161,113 @@ describe('getOpeningStatus – Sondertage', () => {
       reason: 'Betriebsausflug',
       nextOpening: { dateKey: '2026-12-11', dayOffset: 1, from: '15:00' },
     })
+  })
+})
+
+describe('bundesligaWeekendDays', () => {
+  it('nennt die Samstage und Sonntage mit Bundesligaspiel, jeden Tag einmal, nach deutscher Zeit', () => {
+    const kickoffs = [
+      '2026-12-11T19:30:00Z', // Fr 20:30
+      '2026-12-12T14:30:00Z', // Sa 15:30
+      '2026-12-12T17:30:00Z', // Sa 18:30
+      '2026-12-13T14:30:00Z', // So 15:30
+      '2026-12-15T19:30:00Z', // Di 20:30
+    ]
+    expect(bundesligaWeekendDays(kickoffs)).toEqual(['2026-12-12', '2026-12-13'])
+  })
+
+  it('Samstag 23:30 UTC ist in Deutschland schon Sonntag', () => {
+    expect(bundesligaWeekendDays(['2026-12-12T23:30:00Z'])).toEqual(['2026-12-13'])
+  })
+})
+
+describe('getOpeningStatus – Bundesliga-Wochenende', () => {
+  // Wochenplan laut Canva-Karte: Sa 17–02, So 17–23 (Fr 17–02)
+  const canva: OpeningHours['weekly'] = {
+    ...weekly,
+    friday: { open: true, from: '17:00', to: '02:00' },
+    saturday: { open: true, from: '17:00', to: '02:00' },
+    sunday: { open: true, from: '17:00', to: '23:00' },
+  }
+  const plan = (specialDays: OpeningHours['specialDays'] = []): OpeningHours => ({
+    weekly: canva,
+    specialDays,
+  })
+  // Kalender Dez. 2026: Fr 11., Sa 12., So 13.
+  const bundesliga = ['2026-12-12', '2026-12-13']
+
+  it('öffnet am Bundesliga-Samstag schon um 15:00, bis wie immer 02:00', () => {
+    const hours = withBundesligaOpening(plan(), bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-12T15:30:00+01:00'), hours)).toEqual({
+      isOpen: true,
+      closesAt: '02:00',
+      reason: 'Bundesliga',
+    })
+  })
+
+  it('zeigt vor 15:00 die frühere Öffnung an', () => {
+    const hours = withBundesligaOpening(plan(), bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-12T14:00:00+01:00'), hours)).toEqual({
+      isOpen: false,
+      reason: null,
+      nextOpening: { dateKey: '2026-12-12', dayOffset: 0, from: '15:00' },
+    })
+  })
+
+  it('öffnet am Bundesliga-Sonntag um 15:00, bis wie immer 23:00', () => {
+    const hours = withBundesligaOpening(plan(), bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-13T16:00:00+01:00'), hours)).toEqual({
+      isOpen: true,
+      closesAt: '23:00',
+      reason: 'Bundesliga',
+    })
+  })
+
+  it('bleibt ohne Bundesligaspiel beim Wochenplan', () => {
+    const hours = withBundesligaOpening(plan(), [], '15:00')
+    expect(getOpeningStatus(new Date('2026-12-12T15:30:00+01:00'), hours).isOpen).toBe(false)
+  })
+
+  it('ändert unter der Woche nichts, auch wenn ein Spiel ansteht', () => {
+    const hours = withBundesligaOpening(plan(), ['2026-12-11'], '15:00')
+    expect(getOpeningStatus(new Date('2026-12-11T15:30:00+01:00'), hours).isOpen).toBe(false)
+  })
+
+  it('ein eingetragener Sondertag geht vor', () => {
+    const geschlossen = plan([{ date: '2026-12-12', type: 'closed', reason: 'Betriebsausflug' }])
+    const hours = withBundesligaOpening(geschlossen, bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-12T15:30:00+01:00'), hours)).toMatchObject({
+      isOpen: false,
+      reason: 'Betriebsausflug',
+    })
+  })
+
+  it('ohne Uhrzeit im Admin ist die frühere Öffnung abgeschaltet', () => {
+    for (const from of [null, '', 'quatsch']) {
+      const hours = withBundesligaOpening(plan(), bundesliga, from)
+      expect(getOpeningStatus(new Date('2026-12-12T15:30:00+01:00'), hours).isOpen).toBe(false)
+    }
+  })
+
+  it('macht eine frühere Öffnung aus dem Wochenplan nicht später', () => {
+    const frueh = { weekly: { ...canva, saturday: { open: true, from: '14:00', to: '02:00' } } }
+    const hours = withBundesligaOpening(frueh, bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-12T14:30:00+01:00'), hours)).toEqual({
+      isOpen: true,
+      closesAt: '02:00',
+      reason: null,
+    })
+  })
+
+  it('lässt einen geschlossenen Wochentag geschlossen', () => {
+    const zu = { weekly: { ...canva, sunday: { open: false } } }
+    const hours = withBundesligaOpening(zu, bundesliga, '15:00')
+    expect(getOpeningStatus(new Date('2026-12-13T16:00:00+01:00'), hours).isOpen).toBe(false)
+  })
+
+  it('verändert die eingetragenen Sondertage nicht (die stehen im Footer)', () => {
+    const original = plan()
+    withBundesligaOpening(original, bundesliga, '15:00')
+    expect(original.specialDays).toEqual([])
   })
 })

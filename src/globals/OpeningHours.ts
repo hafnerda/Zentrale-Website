@@ -45,6 +45,13 @@ export const OpeningHours: GlobalConfig = {
       type: 'group',
       fields: WEEKDAY_ORDER.map(dayGroup),
     },
+    timeField({
+      name: 'bundesligaFrom',
+      label: 'An Bundesliga-Wochenenden geöffnet ab',
+      defaultValue: '15:00',
+      description:
+        'Steht samstags oder sonntags ein Bundesligaspiel im Spielplan, zeigt die Startseite ab dieser Uhrzeit „geöffnet“; geschlossen wird wie im Wochenplan. Leer lassen schaltet das ab. Sondertage gehen vor.',
+    }),
     {
       name: 'note',
       label: 'Hinweis unter den Öffnungszeiten',
@@ -52,7 +59,7 @@ export const OpeningHours: GlobalConfig = {
       admin: {
         placeholder: 'z.B. Feiertags 17:00–23:00 Uhr. Bei Bundesliga Sa + So schon ab 15:00 Uhr.',
         description:
-          'Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, an Feiertagen und Bundesliga-Tagen zusätzlich einen Sondertag eintragen.',
+          'Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, abweichende Tage zusätzlich als Sondertag eintragen – Bundesliga-Wochenenden erkennt die Website selbst am Spielplan.',
       },
     },
     {

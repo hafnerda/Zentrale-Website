@@ -899,7 +899,11 @@ export interface OpeningHour {
     };
   };
   /**
-   * Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, an Feiertagen und Bundesliga-Tagen zusätzlich einen Sondertag eintragen.
+   * Steht samstags oder sonntags ein Bundesligaspiel im Spielplan, zeigt die Startseite ab dieser Uhrzeit „geöffnet“; geschlossen wird wie im Wochenplan. Leer lassen schaltet das ab. Sondertage gehen vor.
+   */
+  bundesligaFrom?: string | null;
+  /**
+   * Steht im Footer und auf der Kontaktseite. Damit der Öffnungsstatus stimmt, abweichende Tage zusätzlich als Sondertag eintragen – Bundesliga-Wochenenden erkennt die Website selbst am Spielplan.
    */
   note?: string | null;
   /**
@@ -1052,6 +1056,7 @@ export interface OpeningHoursSelect<T extends boolean = true> {
               to?: T;
             };
       };
+  bundesligaFrom?: T;
   note?: T;
   specialDays?:
     | T

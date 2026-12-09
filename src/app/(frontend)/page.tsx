@@ -8,10 +8,11 @@ import { MenuList } from '@/components/MenuList'
 import { NewsList } from '@/components/NewsList'
 import { StatusCoaster } from '@/components/StatusCoaster'
 import { toGalleryImages } from '@/lib/gallery'
-import { getOpeningStatus } from '@/lib/opening-hours'
+import { getOpeningStatus, withBundesligaOpening } from '@/lib/opening-hours'
 import { describeStatus } from '@/lib/opening-hours-display'
 import {
   asMedia,
+  getBundesligaDays,
   getCurrentNews,
   getGallery,
   getMenu,
@@ -24,14 +25,23 @@ const HOME_GALLERY_COUNT = 9
 
 export default async function HomePage() {
   const now = new Date()
-  const [{ settings, hours, homepage }, menu, games, news, galleryDocs] = await Promise.all([
+  const [
+    { settings, hours, homepage, bundesligaFrom },
+    menu,
+    games,
+    news,
+    galleryDocs,
+    bundesliga,
+  ] = await Promise.all([
     getSiteData(),
     getMenu(),
     getUpcomingGames(now, 3),
     getCurrentNews(now, 3),
     getGallery(),
+    getBundesligaDays(now),
   ])
-  const status = getOpeningStatus(now, hours)
+  // An Bundesliga-Wochenenden früher geöffnet (Uhrzeit im Admin unter „Öffnungszeiten“)
+  const status = getOpeningStatus(now, withBundesligaOpening(hours, bundesliga, bundesligaFrom))
   const photos = toGalleryImages(galleryDocs).slice(0, HOME_GALLERY_COUNT)
   const menuImage = asMedia(homepage.menuImage)
   const heroImage = asMedia(homepage.heroImage)

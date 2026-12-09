@@ -6,7 +6,7 @@ import { cache } from 'react'
 import type { Media, MenuCategory, MenuItem, OpeningHour } from '@/payload-types'
 import { earliestVisibleKickoff, upcomingGames } from './games'
 import { currentNews } from './news'
-import type { OpeningHours } from './opening-hours'
+import { bundesligaWeekendDays, type OpeningHours } from './opening-hours'
 
 /**
  * `cron: true` startet beim ersten Seitenaufruf den Zeitplan für Hintergrundaufgaben
@@ -37,6 +37,7 @@ export const getSiteData = cache(async () => {
     settings,
     hours: toOpeningHours(openingHours),
     hoursNote: openingHours.note || null,
+    bundesligaFrom: openingHours.bundesligaFrom || null,
     homepage,
   }
 })
@@ -101,6 +102,29 @@ export const getUpcomingGames = cache(async (now: Date, limit?: number) => {
     now,
     limit,
   )
+})
+
+/**
+ * Samstage und Sonntage mit Bundesligaspiel von gestern bis gut zwei Wochen voraus – für den
+ * Öffnungsstatus („Bundesliga-Wochenende ab 15:00“). Auf „Nicht zeigen“ gestellte Spiele zählen nicht.
+ */
+export const getBundesligaDays = cache(async (now: Date) => {
+  await connection()
+  const payload = await getPayloadClient()
+  const day = 24 * 60 * 60 * 1000
+  const { docs } = await payload.find({
+    collection: 'games',
+    where: {
+      and: [
+        { source: { equals: 'bl1' } },
+        { kickoff: { greater_than: new Date(now.getTime() - 2 * day).toISOString() } },
+        { kickoff: { less_than: new Date(now.getTime() + 16 * day).toISOString() } },
+      ],
+    },
+    pagination: false,
+    depth: 0,
+  })
+  return bundesligaWeekendDays(docs.filter((game) => !game.hidden).map((game) => game.kickoff))
 })
 
 /** Veröffentlichte, nicht abgelaufene News, neueste zuerst */

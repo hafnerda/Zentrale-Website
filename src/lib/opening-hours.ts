@@ -181,3 +181,42 @@ function findNextOpening(
   }
   return null
 }
+
+/** Samstage und Sonntage (Berliner Kalender), an denen ein Bundesligaspiel angepfiffen wird */
+export function bundesligaWeekendDays(kickoffs: string[]): string[] {
+  const days = new Set<string>()
+  for (const kickoff of kickoffs) {
+    const { dateKey } = toBerlinParts(new Date(kickoff))
+    const weekday = weekdayOf(dateKey)
+    if (weekday === 'saturday' || weekday === 'sunday') days.add(dateKey)
+  }
+  return [...days].sort()
+}
+
+/**
+ * An Bundesliga-Samstagen und -Sonntagen öffnet die Zentrale früher (Uhrzeit aus dem Admin, z.B.
+ * 15:00), geschlossen wird wie im Wochenplan. Ergänzt dafür Sondertage – nur für den Öffnungsstatus,
+ * die Liste der Sondertage im Footer bleibt unberührt. Eingetragene Sondertage gehen vor.
+ */
+export function withBundesligaOpening(
+  hours: OpeningHours,
+  bundesligaDays: string[],
+  from: string | null | undefined,
+): OpeningHours {
+  const opensAt = parseTime(from)
+  if (opensAt === null) return hours
+
+  const extra: SpecialDay[] = []
+  for (const dateKey of bundesligaDays) {
+    const weekday = weekdayOf(dateKey)
+    if (weekday !== 'saturday' && weekday !== 'sunday') continue
+    if (findSpecialDay(dateKey, hours)) continue
+
+    const day = hours.weekly[weekday]
+    const usual = parseTime(day?.from)
+    if (!day?.open || usual === null || !isValidTime(day.to) || usual <= opensAt) continue
+    extra.push({ date: dateKey, type: 'custom', from, to: day.to, reason: 'Bundesliga' })
+  }
+  if (extra.length === 0) return hours
+  return { ...hours, specialDays: [...(hours.specialDays ?? []), ...extra] }
+}

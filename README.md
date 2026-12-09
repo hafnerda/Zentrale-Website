@@ -80,6 +80,10 @@ ab, Docker zusätzlich bei jedem Start. Formel 1, Darts, Länderspiele usw. trag
   Sender und Topspiel bleiben frei.
 - **VfB-Spiele** sind automatisch als Topspiel markiert (gold) und stehen bei gleicher Anstoßzeit oben.
 - **Fällt OpenLigaDB aus,** bleibt alles, wie es ist; der nächste Abgleich holt es nach.
+- **Bierdeckel am Bundesliga-Wochenende:** Steht samstags oder sonntags ein Bundesligaspiel im
+  Spielplan, zeigt die Startseite schon ab 15:00 „geöffnet“; geschlossen wird wie im Wochenplan. Die
+  Uhrzeit steht im Admin unter Öffnungszeiten → „An Bundesliga-Wochenenden geöffnet ab“ (leer = aus).
+  Eingetragene Sondertage gehen vor.
 
 Sofort abgleichen: `npm run spielplan` (in Docker: `docker compose exec web npm run spielplan`).
 

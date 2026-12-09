@@ -12,6 +12,7 @@ import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
 import {
   CONTACT_EMAIL,
+  CONTACT_PHONE,
   HOURS_NOTE,
   WEEKLY_HOURS,
   additivesPage,
@@ -27,6 +28,7 @@ import {
   log,
 } from './helpers'
 import { heading, paragraph, richText } from './lexical'
+import { impressumPage } from './rechtliches'
 
 async function ensureNews(
   payload: Payload,
@@ -104,7 +106,7 @@ async function seed() {
           postalCode: '72764',
           city: 'Reutlingen',
         },
-        contact: { phone: '07121 1394604', email: CONTACT_EMAIL },
+        contact: { phone: CONTACT_PHONE, email: CONTACT_EMAIL },
         social: {
           facebook: 'https://www.facebook.com/people/Zentrale/100069226243568/',
           instagram: null,
@@ -161,17 +163,7 @@ async function seed() {
   await ensurePage(payload, additivesPage())
 
   // Rechtsseiten (Platzhalter – müssen vor dem Livegang ausgefüllt werden)
-  await ensurePage(payload, {
-    title: 'Impressum',
-    slug: 'impressum',
-    description: 'Impressum der Zentrale Kneipe in Reutlingen.',
-    content: richText(
-      heading('Angaben zum Betreiber'),
-      paragraph(
-        `${PLACEHOLDER} Muss vor dem Livegang ausgefüllt werden: Name des Betreibers, Anschrift, Kontakt und ggf. Umsatzsteuer-ID.`,
-      ),
-    ),
-  })
+  await ensurePage(payload, impressumPage())
   await ensurePage(payload, {
     title: 'Datenschutz',
     slug: 'datenschutz',

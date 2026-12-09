@@ -1,6 +1,7 @@
 /**
  * Umbau Dezember 2026 für eine bestehende Datenbank: neue Karte, Fotos in der Galerie,
- * Öffnungszeiten laut Canva-Karte, die Seite „Zusatzstoffe & Allergene“ und die E-Mail-Adresse.
+ * Öffnungszeiten laut Canva-Karte, die Seite „Zusatzstoffe & Allergene“, die E-Mail-Adresse
+ * und das Impressum mit Inhaber.
  *
  * Aufruf: `npm run seed:update` (im Docker-Container: `docker compose exec web npm run seed:update`)
  *
@@ -22,6 +23,7 @@ import {
   missingHolidays,
   removePlaceholderAndSchnitzelPhotos,
 } from './helpers'
+import { hasOldImpressumPlaceholder, impressumPage } from './rechtliches'
 
 /** Erkennungszeichen der neuen Karte */
 const NEW_MENU_CATEGORY = 'Fassbier'
@@ -88,6 +90,30 @@ async function updateEmail(payload: Payload) {
   log(`E-Mail eingetragen: ${CONTACT_EMAIL}`)
 }
 
+async function updateImpressum(payload: Payload) {
+  const { docs } = await payload.find({
+    collection: 'pages',
+    where: { slug: { equals: 'impressum' } },
+    limit: 1,
+  })
+  const page = docs[0]
+  if (!page) {
+    await ensurePage(payload, impressumPage())
+    return
+  }
+  // Nur den alten Platzhalter ersetzen, nie einen Text aus dem Admin
+  if (!hasOldImpressumPlaceholder(page.content)) {
+    log('Impressum ist schon ausgefüllt – nichts zu tun')
+    return
+  }
+  await payload.update({
+    collection: 'pages',
+    id: page.id,
+    data: { content: impressumPage().content },
+  })
+  log('Impressum: Inhaber und Kontakt eingetragen')
+}
+
 async function update() {
   const payload = await getPayload({ config })
   console.log('Umbau Dezember 2026 wird eingespielt …')
@@ -97,6 +123,7 @@ async function update() {
   await updateOpeningHours(payload)
   await ensurePage(payload, additivesPage())
   await updateEmail(payload)
+  await updateImpressum(payload)
 
   console.log('Fertig.')
 }

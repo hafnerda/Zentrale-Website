@@ -22,12 +22,17 @@ export const heading = (text: string, tag: 'h2' | 'h3' = 'h2') => ({
   children: [textNode(text)],
 })
 
-export const paragraph = (text: string) => ({
+const lineBreak = { type: 'linebreak', version: 1 }
+
+/** Ein Absatz; mehrere Zeilen (z.B. eine Anschrift) stehen mit Zeilenumbruch untereinander */
+export const paragraph = (...lines: [string, ...string[]]) => ({
   ...blockBase,
   type: 'paragraph',
   textFormat: 0,
   textStyle: '',
-  children: [textNode(text)],
+  children: lines.flatMap((line, index) =>
+    index === 0 ? [textNode(line)] : [lineBreak, textNode(line)],
+  ),
 })
 
 export const list = (items: string[]) => ({

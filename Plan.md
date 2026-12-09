@@ -432,11 +432,12 @@ Stand 09.12.2026. Erledigtes abhaken (`[x]`). In Klammern steht, wer es machen m
 
 ### 1. Rechtliches (Pflicht)
 
-- [ ] **Impressum mit echten Daten:** Betreiber (Name bzw. Firma), Anschrift, Telefon, E-Mail, ggf.
-  USt-ID (§ 5 DDG). Steht noch als „[PLATZHALTER]“ drin. *(Wirt liefert die Daten)*
-- [ ] **Datenschutzerklärung:** Hoster, Server-Logs, Anmelde-Cookie im Admin, Links zu Facebook und
-  Google Maps; kein Tracking, kein Cookie-Banner nötig. Steht noch als Platzhalter drin. *(Entwurf kann
-  Claude schreiben, prüfen per Generator wie eRecht24 oder Anwalt)*
+- [ ] **Impressum mit echten Daten (§ 5 DDG):** Inhaber Uwe Marchl, Anschrift, Telefon und E-Mail stehen
+  drin (vom Türschild). Offen, als „[PLATZHALTER]“ markiert: USt-ID, falls vorhanden, und ob die Behörde
+  der Gaststättenerlaubnis genannt werden muss. *(Wirt)*
+- [ ] **Datenschutzerklärung:** Entwurf liegt vor (Claude-Doc). Es fehlen Hoster mit Anschrift und
+  Serverstandort, die Speicherdauer der Server-Logs und das Datum. Danach prüfen per Generator wie
+  eRecht24 oder Anwalt und auf die Seite übernehmen. *(Hoster-Wahl, dann Claude)*
 - [ ] **Auftragsverarbeitungsvertrag (AVV)** mit dem Hoster abschließen (meist per Klick).
 - [ ] **Zusatzstoffe & Allergene** mit der echten Karte abgleichen – für falsche Angaben haftet der Wirt.
   *(Wirt/Ellen)*

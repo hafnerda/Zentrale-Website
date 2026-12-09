@@ -8,6 +8,9 @@ import { heading, list, paragraph, richText } from './lexical'
 /** Vom Schild im Schaufenster, vom Nutzer bestätigt am 06.12.2026 (auf der Canva-Seite steht keine) */
 export const CONTACT_EMAIL = 'email@zentrale-rt.com'
 
+/** Vom selben Schild (Foto DSC01804), zusammen mit „Inhaber: Uwe Marchl“ */
+export const CONTACT_PHONE = '07121 1394604'
+
 const day = (from: string, to: string) => ({ open: true, from, to })
 
 /** Wochenplan laut Canva: Mo–Do 17–24, Fr+Sa 17–02, So 17–23 Uhr */

@@ -22,7 +22,7 @@ cp .env.example .env   # danach PAYLOAD_SECRET in .env auf einen langen Zufallsw
 | `npm run spielplan` | Gleicht den Spielplan sofort ab, statt auf den nächsten automatischen Abgleich (alle 6 Stunden) zu warten, und zeigt, was neu, geändert oder gelöscht wurde |
 | `npm run passwort-neu -- <name>` | Notfall: setzt das Passwort eines Benutzers neu, wenn sich niemand mehr anmelden kann |
 | `npm run seed` | Spielt die Startdaten ein (Stammdaten, Öffnungszeiten, Karte, Galerie-Fotos, Logos …). Füllt nur, was leer ist – überschreibt nichts |
-| `npm run seed:update` | Einmalig für eine Datenbank von vor dem 06.12.2026: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen und die E-Mail-Adresse ein (wenn noch keine da ist) und legt die Seite „Zusatzstoffe & Allergene“ an. Ein zweiter Lauf ändert nichts mehr |
+| `npm run seed:update` | Für eine ältere Datenbank: ersetzt die alte Karte durch die Canva-Karte, tauscht die Platzhalterbilder der Galerie gegen die Fotos, trägt die neuen Öffnungszeiten samt Feiertagen und die E-Mail-Adresse ein (wenn noch keine da ist), legt die Seite „Zusatzstoffe & Allergene“ an und füllt das Impressum mit Inhaber und Kontakt (nur wenn dort noch der alte Platzhalter steht). Ein zweiter Lauf ändert nichts mehr |
 | `npm run generate:types` | Erzeugt die TypeScript-Typen neu, nachdem sich Felder im Admin geändert haben |
 | `npm run generate:importmap` | Nötig, nachdem eigene Admin-Bausteine (z.B. unter `src/components/admin/`) dazukommen |
 | `npm run migrate:create` | Nach jeder Änderung an Feldern im Admin: schreibt die Änderung als Migration fest, damit Docker und später das Hosting sie kennen |
@@ -103,7 +103,7 @@ Voraussetzung: Docker Desktop läuft, `.env` mit `PAYLOAD_SECRET` ist da, `npm r
 | `docker compose down -v` | Stoppt und löscht Daten und Bilder – nächster Start ist wie neu |
 
 Nach Code-Änderungen wieder `docker compose up --build -d`. Läuft im Docker-Volume noch eine Datenbank
-von vor dem 06.12.2026, danach einmal `docker compose exec web npm run seed:update`. Haben sich Felder geändert, vorher
+von vor dem 09.12.2026, danach einmal `docker compose exec web npm run seed:update`. Haben sich Felder geändert, vorher
 `npm run migrate:create` ausführen – sonst fehlen in der Docker-Datenbank die neuen Spalten.
 Im Log steht „Local: http://localhost:3000“ – das ist der Port *im* Container, von außen gilt 3200.
 
